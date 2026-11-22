@@ -14,12 +14,52 @@
   <!-- 1. Top Utility Bar -->
   <div class="top-bar">
     <div class="container top-bar-content">
-      <span>สำนักบริหารวิจัยและนวัตกรรม | ราชวิทยาลัยจุฬาภรณ์</span>
-      <div class="top-links">
-        <a href="#contact">ติดต่อหน่วยงาน</a>
-        <span>|</span>
-        <a href="#intranet">ระบบงานภายใน (Intranet)</a>
+      
+      <!-- ฝั่งซ้าย: หน่วยงาน และ อีเมล -->
+      <div class="top-bar-left">
+        <span class="top-org">สำนักบริหารวิจัยและนวัตกรรม | ราชวิทยาลัยจุฬาภรณ์</span>
+        <span class="top-divider">|</span>
+        <a href="mailto:rds.support@cra.ac.th" class="top-contact-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span>rds.support@cra.ac.th</span>
+        </a>
       </div>
+
+      <!-- ฝั่งขวา: โทรศัพท์ และ ปุ่มเวลาทำการแบบเรียลไทม์พร้อมเมนูตารางเวลา -->
+      <div class="top-bar-right">
+        <a href="tel:025766100" class="top-contact-item">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>โทร: 02-576-6100 ต่อ 7208</span>
+        </a>
+
+        <span class="top-divider">|</span>
+
+        <!-- กล่องปุ่มสถานะเวลาทำการ + Dropdown -->
+        <div class="hours-dropdown" id="hoursDropdown">
+          <button type="button" class="hours-pill is-closed" id="hoursToggleBtn" aria-expanded="false">
+            <span id="hoursStatusText">กำลังตรวจสอบเวลาทำการ...</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg>
+          </button>
+
+          <ul class="hours-menu" id="hoursMenu">
+            <li data-day="1"><span>วันจันทร์</span><span>08.00 - 16.00 น.</span></li>
+            <li data-day="2"><span>วันอังคาร</span><span>08.00 - 16.00 น.</span></li>
+            <li data-day="3"><span>วันพุธ</span><span>08.00 - 16.00 น.</span></li>
+            <li data-day="4"><span>วันพฤหัสบดี</span><span>08.00 - 16.00 น.</span></li>
+            <li data-day="5"><span>วันศุกร์</span><span>08.00 - 16.00 น.</span></li>
+            <li data-day="6" class="day-off"><span>วันเสาร์</span><span>ปิดทำการ</span></li>
+            <li data-day="0" class="day-off"><span>วันอาทิตย์</span><span>ปิดทำการ</span></li>
+          </ul>
+        </div>
+      </div>
+
     </div>
   </div>
 
@@ -27,10 +67,10 @@
   <header class="navbar">
     <div class="container nav-content">
       <div class="brand">
-        <span class="brand-badge">SRD</span>
+        <img src="assets/cra-logo-1.png" alt="โลโก้ราชวิทยาลัยจุฬาภรณ์" class="brand-logo">
         <div>
-          <h1>SRD Portal</h1>
-          <p>Strategy & Risk Division</p>
+          <h1>งานบริหารยุทธศาสตร์การวิจัยและบริหารความเสี่ยง</h1>
+          <p>Research Strategy and Risk Management Division</p>
         </div>
       </div>
       <nav class="nav-links">
@@ -39,73 +79,119 @@
         <a href="#updates">ข่าวสารและเอกสาร</a>
         <a href="#about">เกี่ยวกับหน่วยงาน</a>
       </nav>
-      <a href="#services" class="btn-primary-sm">เข้าสู่ระบบงาน</a>
     </div>
   </header>
 
-  <!-- 3. Hero Section -->
-  <section class="hero">
-    <div class="container hero-inner">
-      <div class="hero-text">
-        <span class="hero-subtitle">STRATEGIC IMPACT & GOVERNANCE</span>
-        <h2>งานบริหารยุทธศาสตร์การวิจัยและบริหารความเสี่ยง</h2>
-        <p>ขับเคลื่อนยุทธศาสตร์การวิจัยสู่ความเป็นเลิศ ยกระดับมาตรฐานคุณภาพ และบริหารจัดการความเสี่ยงอย่างเป็นระบบ</p>
-        <div class="hero-actions">
-          <a href="#services" class="btn-accent">สำรวจระบบสารสนเทศ</a>
-          <a href="#updates" class="btn-outline">ดาวน์โหลดแบบฟอร์มและคู่มือ</a>
-        </div>
-      </div>
+  <!-- 3. Hero Slider (ขนาด 1920x1080 ไม่มีข้อความทับ เลื่อนแบบแมนนวลด้วย < >) -->
+  <section class="hero-slider" id="heroSlider">
+    <div class="hero-slides" id="heroSlides">
+      <!-- สไลด์จะถูกสร้างอัตโนมัติจากข้อมูลใน js/main.js -->
     </div>
+
+    <!-- ปุ่มเลื่อนซ้าย-ขวา แบบสี่เหลี่ยมขอบมนเหมือนภาพแรก -->
+    <button type="button" class="hero-arrow prev" id="heroPrev" aria-label="ภาพก่อนหน้า">&lsaquo;</button>
+    <button type="button" class="hero-arrow next" id="heroNext" aria-label="ภาพถัดไป">&rsaquo;</button>
   </section>
 
-  <!-- 4. Quick Access Service Cards (ซ้อนทับขอบ Hero) -->
+  <!-- 4. Public & Strategic Highlights (ยุบเหลือ 3 ด้าน: 01 ผลงานวิจัยตีพิมพ์, 02 ความคืบหน้าตัวชี้วัด, 03 กฎหมาย ระเบียบ ประกาศ และคำสั่ง) -->
   <section class="quick-services" id="services">
     <div class="container">
-      <div class="service-grid">
-        <a href="#" class="service-box">
+      <div class="section-intro-center">
+        <h2>ข้อมูลยุทธศาสตร์ ผลงานวิจัย และกฎหมายที่เกี่ยวข้อง</h2>
+        <p>เข้าถึงข้อมูลผลงานวิจัยตีพิมพ์ ความคืบหน้าตัวชี้วัด 
+          <br>รวมถึง พระราชบัญญัติ ระเบียบ ข้อบังคับ ประกาศ คำสั่ง และแนวปฏิบัติที่เกี่ยวข้อง</p>
+      </div>
+
+      <div class="service-grid service-grid--3col">
+        <a href="publications.html" class="service-box">
           <div class="service-icon">01</div>
-          <h3>ระบบติดตามงบประมาณ</h3>
-          <p>ตรวจสอบแผนและผลการใช้จ่ายงบประมาณวิจัย</p>
+          <h3>ผลงานวิจัยตีพิมพ์</h3>
+          <p>สรุปและสืบค้นข้อมูลผลงานวิจัยตีพิมพ์ระดับนานาชาติจากฐานข้อมูล Scopus</p>
         </a>
-        <a href="#" class="service-box">
+        <a href="#metrics" class="service-box">
           <div class="service-icon">02</div>
-          <h3>ระบบติดตามตัวชี้วัด (CKPI)</h3>
-          <p>รายงานผลตัวชี้วัดยุทธศาสตร์ 11 ประเด็นหลัก</p>
+          <h3>ความคืบหน้าตัวชี้วัด</h3>
+          <p>ติดตามความก้าวหน้าตัวชี้วัดยุทธศาสตร์และตัวชี้วัดระดับองค์กร (CKPI)</p>
         </a>
-        <a href="#" class="service-box">
+        <a href="#laws" class="service-box">
           <div class="service-icon">03</div>
-          <h3>ทะเบียนครุภัณฑ์และสินทรัพย์</h3>
-          <p>ตรวจสอบสถานะและประวัติการโอนย้ายครุภัณฑ์</p>
-        </a>
-        <a href="#" class="service-box">
-          <div class="service-icon">04</div>
-          <h3>บริหารความเสี่ยงและ ISO</h3>
-          <p>แผนบริหารความเสี่ยงและเอกสารคุณภาพ ISO 9001:2015</p>
+          <h3>กฎหมาย ระเบียบ ประกาศ และคำสั่ง</h3>
+          <p>รวม พระราชบัญญัติ ระเบียบ ข้อบังคับ ประกาศ คำสั่ง และแนวปฏิบัติที่เกี่ยวข้อง</p>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- 5. Key Figures / Highlight Metrics -->
-  <section class="metrics-section" id="metrics">
+  <!-- 5. Featured News (การ์ดข่าวภาพ 4 ใบ ไม่มีส่วนวิดีโอหน่วยงาน) -->
+  <section class="featured-news-section" id="featured-news">
     <div class="container">
-      <div class="metrics-grid">
-        <div class="metric-item">
-          <span class="metric-number">11</span>
-          <span class="metric-label">ตัวชี้วัดแผนยุทธศาสตร์หลัก</span>
+      <div class="featured-header">
+        <div>
+          <span class="featured-kicker">การดำเนินงานและภารกิจสำคัญ</span>
+          <h2 class="featured-title">ความเคลื่อนไหวและกิจกรรมของหน่วยงาน</h2>
         </div>
-        <div class="metric-item">
-          <span class="metric-number">ISO 9001</span>
-          <span class="metric-label">มาตรฐานระบบบริหารงานคุณภาพ</span>
+        <div class="featured-nav">
+          <button type="button" class="featured-nav-btn" id="featPrev" aria-label="ข่าวก่อนหน้า">&lsaquo;</button>
+          <button type="button" class="featured-nav-btn" id="featNext" aria-label="ข่าวถัดไป">&rsaquo;</button>
         </div>
-        <div class="metric-item">
-          <span class="metric-number">100%</span>
-          <span class="metric-label">การติดตามความเสี่ยงตามรอบประเมิน</span>
-        </div>
-        <div class="metric-item">
-          <span class="metric-number">4+</span>
-          <span class="metric-label">ระบบสารสนเทศดิจิทัลภายในฝ่าย</span>
-        </div>
+      </div>
+
+      <div class="featured-cards-grid featured-cards-grid--4col">
+        <!-- การ์ดข่าวที่ 1 -->
+        <article class="feat-card">
+          <div class="feat-thumb">
+            <img src="assets/news-1.jpg" alt="ประชุมขับเคลื่อนยุทธศาสตร์การวิจัย">
+          </div>
+          <div class="feat-body">
+            <h3>ประชุมเชิงปฏิบัติการทบทวนแผนยุทธศาสตร์การวิจัยและตัวชี้วัดหลัก (CKPI) ประจำปีงบประมาณ</h3>
+          </div>
+          <div class="feat-footer">
+            <span class="feat-meta">14/11/2569 &bull; 342</span>
+            <a href="#" class="feat-btn">อ่านต่อ &rsaquo;</a>
+          </div>
+        </article>
+
+        <!-- การ์ดข่าวที่ 2 -->
+        <article class="feat-card">
+          <div class="feat-thumb">
+            <img src="assets/news-1.jpg" alt="ตรวจติดตามคุณภาพภายใน ISO 9001:2015">
+          </div>
+          <div class="feat-body">
+            <h3>ยกระดับมาตรฐานการบริหารงานคุณภาพ ISO 9001:2015 และการบริหารความเสี่ยงระดับหน่วยงาน</h3>
+          </div>
+          <div class="feat-footer">
+            <span class="feat-meta">08/11/2569 &bull; 289</span>
+            <a href="#" class="feat-btn">อ่านต่อ &rsaquo;</a>
+          </div>
+        </article>
+
+        <!-- การ์ดข่าวที่ 3 -->
+        <article class="feat-card">
+          <div class="feat-thumb">
+            <img src="assets/news-1.jpg" alt="ติดตามผลงานวิจัยตีพิมพ์ระดับนานาชาติ">
+          </div>
+          <div class="feat-body">
+            <h3>สรุปและติดตามความก้าวหน้าผลงานวิจัยตีพิมพ์บนฐานข้อมูลระดับนานาชาติของสำนักฯ</h3>
+          </div>
+          <div class="feat-footer">
+            <span class="feat-meta">03/11/2569 &bull; 215</span>
+            <a href="#" class="feat-btn">อ่านต่อ &rsaquo;</a>
+          </div>
+        </article>
+
+        <!-- การ์ดข่าวที่ 4 -->
+        <article class="feat-card">
+          <div class="feat-thumb">
+            <img src="assets/news-1.jpg" alt="ชี้แจงระเบียบและประกาศที่เกี่ยวข้อง">
+          </div>
+          <div class="feat-body">
+            <h3>ชี้แจงแนวทางการปฏิบัติตามระเบียบ ประกาศ และคำสั่งที่เกี่ยวข้องกับการบริหารงานวิจัย</h3>
+          </div>
+          <div class="feat-footer">
+            <span class="feat-meta">29/10/2569 &bull; 198</span>
+            <a href="#" class="feat-btn">อ่านต่อ &rsaquo;</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -157,11 +243,110 @@
     </div>
   </section>
 
+  <!-- 7. ตารางกิจกรรมและปฏิทิน (Activities & Calendar) -->
+  <section class="events-section" id="events">
+    <div class="container">
+      <div class="section-header-inline">
+        <div>
+          <h3 class="section-title">ปฏิทินกิจกรรมและกำหนดการสำคัญ</h3>
+          <p class="section-subtitle">กำหนดการประชุม การรายงานตัวชี้วัด และการประเมินความเสี่ยง</p>
+        </div>
+      </div>
+
+      <div class="events-layout">
+
+        <!-- ฝั่งซ้าย: รายการกิจกรรม -->
+        <div class="events-column">
+          <div class="event-list">
+
+            <!-- กิจกรรมที่ 1 -->
+            <div class="event-card">
+              <div class="event-date-box">
+                <span class="event-day">25</span>
+                <span class="event-month">พ.ย. 69</span>
+              </div>
+              <div class="event-details">
+                <span class="event-badge badge-strategy">ยุทธศาสตร์ & KPI</span>
+                <h4>ประชุมติดตามความก้าวหน้าตัวชี้วัด CKPI ไตรมาสที่ 1</h4>
+                <p class="event-location">ห้องประชุม 5FC อาคาร 60 พรรษา | 09:30 - 12:00 น.</p>
+              </div>
+              <div class="event-action">
+                <a href="#" class="event-link">รายละเอียด &rarr;</a>
+              </div>
+            </div>
+
+            <!-- กิจกรรมที่ 2 -->
+            <div class="event-card">
+              <div class="event-date-box">
+                <span class="event-day">04</span>
+                <span class="event-month">ธ.ค. 69</span>
+              </div>
+              <div class="event-details">
+                <span class="event-badge badge-risk">บริหารความเสี่ยง</span>
+                <h4>อบรมเชิงปฏิบัติการทบทวนแผนบริหารความเสี่ยงประจำปี</h4>
+                <p class="event-location">รูปแบบออนไลน์ (Zoom Meeting) | 13:30 - 16:00 น.</p>
+              </div>
+              <div class="event-action">
+                <a href="#" class="event-link">รายละเอียด &rarr;</a>
+              </div>
+            </div>
+
+            <!-- กิจกรรมที่ 3 -->
+            <div class="event-card">
+              <div class="event-date-box">
+                <span class="event-day">18</span>
+                <span class="event-month">ธ.ค. 69</span>
+              </div>
+              <div class="event-details">
+                <span class="event-badge badge-iso">มาตรฐานคุณภาพ ISO</span>
+                <h4>ตรวจติดตามคุณภาพภายใน (Internal Audit) ISO 9001:2015</h4>
+                <p class="event-location">สำนักบริหารวิจัยและนวัตกรรม | 09:00 - 16:30 น.</p>
+              </div>
+              <div class="event-action">
+                <a href="#" class="event-link">รายละเอียด &rarr;</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ฝั่งขวา: ปฏิทิน (Interactive Calendar) -->
+        <aside class="calendar-column">
+          <div class="calendar-widget">
+            <div class="calendar-header">
+              <button type="button" id="prevMonth" class="cal-nav-btn" aria-label="เดือนก่อนหน้า">&lsaquo;</button>
+              <h4 id="calendarMonthYear">พฤศจิกายน 2569</h4>
+              <button type="button" id="nextMonth" class="cal-nav-btn" aria-label="เดือนถัดไป">&rsaquo;</button>
+            </div>
+            <div class="calendar-weekdays">
+              <span>อา</span>
+              <span>จ</span>
+              <span>อ</span>
+              <span>พ</span>
+              <span>พฤ</span>
+              <span>ศ</span>
+              <span>ส</span>
+            </div>
+            <div class="calendar-days" id="calendarDays">
+              <!-- สร้างวันที่อัตโนมัติด้วย JavaScript -->
+            </div>
+            <div class="calendar-legend">
+              <span class="legend-item"><i class="dot-today"></i> วันนี้</span>
+              <span class="legend-item"><i class="dot-event"></i> วันที่มีกิจกรรม</span>
+            </div>
+          </div>
+          <a href="#" class="view-all-events">&rarr; ดูตารางกิจกรรมทั้งหมดประจำปี</a>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
   <!-- Footer -->
   <footer class="footer" id="contact">
     <div class="container footer-content">
       <div>
-        <strong>SRD — Strategy & Risk Division</strong>
+        <strong>SRD — Research Strategy and Risk Management Division</strong>
         <p>งานบริหารยุทธศาสตร์การวิจัยและบริหารความเสี่ยง สำนักบริหารวิจัยและนวัตกรรม</p>
       </div>
       <p class="copyright">&copy; 2026 SRD Portal. All rights reserved.</p>
