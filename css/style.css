@@ -202,7 +202,7 @@ body {
 
 .brand {
   display: flex;
-  align-items: flex-end; /* ชิดขอบล่างของโลโก้ */
+  align-items: flex-end;
   gap: 12px;
 }
 
@@ -250,7 +250,8 @@ body {
   transition: color 0.2s;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
   color: var(--accent-orange);
 }
 
@@ -260,7 +261,7 @@ body {
   }
 }
 
-/* 3. Hero Slider (ภาพล้วน ไม่มีข้อความทับ เลื่อนแบบแมนนวลด้วย < >) */
+/* 3. Hero Slider */
 .hero-slider {
   position: relative;
   width: 100%;
@@ -299,7 +300,6 @@ body {
   z-index: 2;
 }
 
-/* ปุ่มลูกศรซ้าย-ขวา สไตล์สี่เหลี่ยมขอบมน จัดกึ่งกลางทั้งแนวตั้งและแนวนอน */
 .hero-arrow {
   position: absolute;
   top: 50%;
@@ -349,7 +349,7 @@ body {
 
 /* 4. Quick Service Boxes */
 .quick-services {
-  padding: 36px 0 44px;
+  padding: 52px 0;
   background-color: var(--bg-light);
 }
 
@@ -373,26 +373,24 @@ body {
   line-height: 1.6;
 }
 
-.service-grid {
+.service-grid,
+.service-grid--4col {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
+  align-items: stretch;
 }
 
-.service-grid--3col {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-@media (max-width: 992px) {
+@media (max-width: 1024px) {
   .service-grid,
-  .service-grid--3col {
+  .service-grid--4col {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 576px) {
+@media (max-width: 600px) {
   .service-grid,
-  .service-grid--3col {
+  .service-grid--4col {
     grid-template-columns: 1fr;
   }
 }
@@ -410,6 +408,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
+  height: 100%;
 }
 
 .service-box:hover {
@@ -441,13 +440,60 @@ body {
   color: var(--text-muted);
 }
 
-/* 5. Featured News Section (การ์ดข่าวภาพ 4 คอลัมน์ ไม่มีส่วนวิดีโอ) */
-.featured-news-section {
+/* 4.5 Metrics Strip */
+.metrics-strip {
   background-color: var(--white);
   border-top: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
-  padding: 48px 0 56px;
-  margin-bottom: 56px;
+  padding: 32px 0;
+}
+
+.metrics-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  align-items: start;
+  text-align: center;
+}
+
+.metric-strip-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.metric-strip-label {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.4;
+  margin-bottom: 2px;
+}
+
+.metric-strip-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+@media (max-width: 900px) {
+  .metrics-strip-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .metrics-strip-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 5. Featured News Section */
+.featured-news-section {
+  background-color: var(--bg-light);
+  padding: 52px 0;
 }
 
 .featured-header {
@@ -562,6 +608,7 @@ body {
   line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 3;
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -597,7 +644,10 @@ body {
 
 /* 5.5 Internal Information Systems Section */
 .internal-systems-section {
-  margin-bottom: 64px;
+  background-color: var(--white);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: 52px 0;
 }
 
 .internal-header {
@@ -682,7 +732,10 @@ body {
 
 /* 6. Split Section: Updates & Documents */
 .updates-section {
-  margin-bottom: 64px;
+  background-color: var(--white);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: 52px 0;
 }
 
 .split-grid {
@@ -715,7 +768,7 @@ body {
 }
 
 .news-card {
-  background-color: var(--white);
+  background-color: var(--bg-light);
   padding: 20px;
   border-radius: 8px;
   border: 1px solid var(--border-color);
@@ -771,30 +824,10 @@ body {
   color: var(--accent-orange);
 }
 
-/* Footer */
-.footer {
-  background-color: var(--navy-dark);
-  color: #CBD5E1;
-  padding: 32px 0;
-  font-size: 0.88rem;
-}
-
-.footer-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.footer strong {
-  color: var(--white);
-  font-size: 1rem;
-}
-
 /* 7. Events & Calendar Section */
 .events-section {
-  padding: 24px 0 72px;
+  background-color: var(--bg-light);
+  padding: 52px 0 64px;
 }
 
 .events-layout {
@@ -1094,4 +1127,159 @@ body {
 
 .view-all-events:hover {
   color: var(--accent-orange);
+}
+
+/* Footer */
+.footer {
+  background-color: var(--navy-dark);
+  color: #CBD5E1;
+  padding: 52px 0 28px;
+  font-size: 0.88rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 1.3fr;
+  gap: 32px;
+  padding-bottom: 36px;
+}
+
+.footer-col h4 {
+  color: var(--white);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 16px;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-links a,
+.footer-links a.footer-white-link {
+  color: #CBD5E1;
+  text-decoration: none;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover,
+.footer-links a.footer-white-link:hover {
+  color: var(--accent-orange);
+  text-decoration: none;
+}
+
+.footer-org-name {
+  color: var(--white);
+  font-size: 0.88rem;
+  font-weight: 500;
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+
+.footer-info-block {
+  margin-bottom: 12px;
+}
+
+.footer-hours-label,
+.footer-location-label,
+.footer-contact-label {
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  margin-bottom: 3px;
+}
+
+.footer-info-text,
+.footer-contact-line,
+.footer-hours-text {
+  color: #CBD5E1;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  margin-bottom: 0;
+}
+
+.footer .footer-contact-line a,
+.footer .footer-contact-line a:link,
+.footer .footer-contact-line a:visited,
+.footer .footer-complaint-link,
+.footer .footer-complaint-link:link,
+.footer .footer-complaint-link:visited {
+  color: #CBD5E1;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer .footer-contact-line a:hover,
+.footer .footer-contact-line a:focus,
+.footer .footer-contact-line a:focus-visible,
+.footer .footer-complaint-link:hover,
+.footer .footer-complaint-link:focus,
+.footer .footer-complaint-link:focus-visible {
+  color: var(--accent-orange);
+  text-decoration: none;
+}
+
+.footer-complaint-wrap {
+  margin-top: 14px;
+}
+
+.footer-complaint-link {
+  display: inline-block;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+}
+
+.copyright {
+  color: #94A3B8;
+  font-size: 0.84rem;
+}
+
+.footer-bottom-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: #94A3B8;
+}
+
+.footer-bottom-links a {
+  color: #CBD5E1;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-bottom-links a:hover {
+  color: var(--accent-orange);
+}
+
+@media (max-width: 960px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
 }

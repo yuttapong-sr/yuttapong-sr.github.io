@@ -1,15 +1,12 @@
-document.addEventListener('DOMContentLoaded', () => {
-  // ==========================================
-  // 0. REAL-TIME OFFICE HOURS (แสดงสถานะเวลาทำการตามวันและเวลาจริง)
-  // ==========================================
+window.initBusinessHours = function initBusinessHours() {
   const hoursDropdown = document.getElementById('hoursDropdown');
   const hoursToggleBtn = document.getElementById('hoursToggleBtn');
   const hoursStatusText = document.getElementById('hoursStatusText');
   const hoursMenuItems = document.querySelectorAll('#hoursMenu li');
 
-  function updateOfficeHours() {
-    if (!hoursToggleBtn || !hoursStatusText) return;
+  if (!hoursDropdown || !hoursToggleBtn || !hoursStatusText) return;
 
+  function updateOfficeHours() {
     const now = new Date();
     const day = now.getDay(); // 0 = อาทิตย์, 1 = จันทร์, ..., 6 = เสาร์
     const totalMinutes = now.getHours() * 60 + now.getMinutes();
@@ -41,22 +38,33 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  if (hoursDropdown && hoursToggleBtn) {
-    updateOfficeHours();
-    setInterval(updateOfficeHours, 60000); // อัปเดตสถานะทุก 1 นาที
+  updateOfficeHours();
 
-    hoursToggleBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = hoursDropdown.classList.toggle('open');
-      hoursToggleBtn.setAttribute('aria-expanded', String(isOpen));
-    });
+  if (!window.__officeHoursInterval) {
+    window.__officeHoursInterval = setInterval(updateOfficeHours, 60000);
+  }
 
-    document.addEventListener('click', (e) => {
-      if (!hoursDropdown.contains(e.target)) {
-        hoursDropdown.classList.remove('open');
-        hoursToggleBtn.setAttribute('aria-expanded', 'false');
-      }
-    });
+  if (hoursToggleBtn.dataset.bound === 'true') return;
+  hoursToggleBtn.dataset.bound = 'true';
+
+  hoursToggleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = hoursDropdown.classList.toggle('open');
+    hoursToggleBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!hoursDropdown.contains(e.target)) {
+      hoursDropdown.classList.remove('open');
+      hoursToggleBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  // เผื่อกรณีหน้าไหนไม่ได้ใช้ layout.js แทรก header ทีหลัง
+  if (typeof window.initBusinessHours === 'function') {
+    window.initBusinessHours();
   }
 
   // ==========================================

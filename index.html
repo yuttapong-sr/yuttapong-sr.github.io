@@ -12,75 +12,7 @@
 <body>
 
   <!-- 1. Top Utility Bar -->
-  <div class="top-bar">
-    <div class="container top-bar-content">
-      
-      <!-- ฝั่งซ้าย: หน่วยงาน และ อีเมล -->
-      <div class="top-bar-left">
-        <span class="top-org">สำนักบริหารวิจัยและนวัตกรรม | ราชวิทยาลัยจุฬาภรณ์</span>
-        <span class="top-divider">|</span>
-        <a href="mailto:rds.support@cra.ac.th" class="top-contact-item">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-          </svg>
-          <span>rds.support@cra.ac.th</span>
-        </a>
-      </div>
-
-      <!-- ฝั่งขวา: โทรศัพท์ และ ปุ่มเวลาทำการแบบเรียลไทม์พร้อมเมนูตารางเวลา -->
-      <div class="top-bar-right">
-        <a href="tel:025766100" class="top-contact-item">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-          </svg>
-          <span>โทร: 02-576-6100 ต่อ 7208</span>
-        </a>
-
-        <span class="top-divider">|</span>
-
-        <!-- กล่องปุ่มสถานะเวลาทำการ + Dropdown -->
-        <div class="hours-dropdown" id="hoursDropdown">
-          <button type="button" class="hours-pill is-closed" id="hoursToggleBtn" aria-expanded="false">
-            <span id="hoursStatusText">กำลังตรวจสอบเวลาทำการ...</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m6 9 6 6 6-6"></path>
-            </svg>
-          </button>
-
-          <ul class="hours-menu" id="hoursMenu">
-            <li data-day="1"><span>วันจันทร์</span><span>08.00 - 16.00 น.</span></li>
-            <li data-day="2"><span>วันอังคาร</span><span>08.00 - 16.00 น.</span></li>
-            <li data-day="3"><span>วันพุธ</span><span>08.00 - 16.00 น.</span></li>
-            <li data-day="4"><span>วันพฤหัสบดี</span><span>08.00 - 16.00 น.</span></li>
-            <li data-day="5"><span>วันศุกร์</span><span>08.00 - 16.00 น.</span></li>
-            <li data-day="6" class="day-off"><span>วันเสาร์</span><span>ปิดทำการ</span></li>
-            <li data-day="0" class="day-off"><span>วันอาทิตย์</span><span>ปิดทำการ</span></li>
-          </ul>
-        </div>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- 2. Main Navigation Header -->
-  <header class="navbar">
-    <div class="container nav-content">
-      <div class="brand">
-        <img src="assets/cra-logo-1.png" alt="โลโก้ราชวิทยาลัยจุฬาภรณ์" class="brand-logo">
-        <div>
-          <h1>งานบริหารยุทธศาสตร์การวิจัยและบริหารความเสี่ยง</h1>
-          <p>Research Strategy and Risk Management Division</p>
-        </div>
-      </div>
-      <nav class="nav-links">
-        <a href="#services">บริการสารสนเทศ</a>
-        <a href="#metrics">ภาพรวมตัวชี้วัด</a>
-        <a href="#updates">ข่าวสารและเอกสาร</a>
-        <a href="#about">เกี่ยวกับหน่วยงาน</a>
-      </nav>
-    </div>
-  </header>
+  <div id="siteHeader"></div>
 
   <!-- 3. Hero Slider (ขนาด 1920x1080 ไม่มีข้อความทับ เลื่อนแบบแมนนวลด้วย < >) -->
   <section class="hero-slider" id="heroSlider">
@@ -97,27 +29,60 @@
   <section class="quick-services" id="services">
     <div class="container">
       <div class="section-intro-center">
-        <h2>ข้อมูลยุทธศาสตร์ ผลงานวิจัย และกฎหมายที่เกี่ยวข้อง</h2>
-        <p>เข้าถึงข้อมูลผลงานวิจัยตีพิมพ์ ความคืบหน้าตัวชี้วัด 
+        <h2>ข้อมูลยุทธศาสตร์ ผลงานวิจัย ทรัพย์สินทางปัญญา<br> และกฎหมายที่เกี่ยวข้อง</h2>
+        <p>เข้าถึงข้อมูลผลงานวิจัยตีพิมพ์ ทรัพย์สินทางปัญญา ความคืบหน้าตัวชี้วัด
           <br>รวมถึง พระราชบัญญัติ ระเบียบ ข้อบังคับ ประกาศ คำสั่ง และแนวปฏิบัติที่เกี่ยวข้อง</p>
       </div>
 
-      <div class="service-grid service-grid--3col">
+      <div class="service-grid service-grid--4col">
         <a href="publications.html" class="service-box">
           <div class="service-icon">01</div>
           <h3>ผลงานวิจัยตีพิมพ์</h3>
           <p>สรุปและสืบค้นข้อมูลผลงานวิจัยตีพิมพ์ระดับนานาชาติจากฐานข้อมูล Scopus</p>
         </a>
-        <a href="#metrics" class="service-box">
+        <a href="#ip" class="service-box">
           <div class="service-icon">02</div>
+          <h3>ข้อมูลทรัพย์สินทางปัญญา</h3>
+          <p>ติดตามและสืบค้นข้อมูลสิทธิบัตร<br> อนุสิทธิบัตร ลิขสิทธิ์ และทรัพย์สิน<br> ทางปัญญา</p>
+        </a>
+        <a href="#metrics" class="service-box">
+          <div class="service-icon">03</div>
           <h3>ความคืบหน้าตัวชี้วัด</h3>
           <p>ติดตามความก้าวหน้าตัวชี้วัดยุทธศาสตร์และตัวชี้วัดระดับองค์กร (CKPI)</p>
         </a>
         <a href="#laws" class="service-box">
-          <div class="service-icon">03</div>
+          <div class="service-icon">04</div>
           <h3>กฎหมาย ระเบียบ ประกาศ และคำสั่ง</h3>
           <p>รวม พระราชบัญญัติ ระเบียบ ข้อบังคับ ประกาศ คำสั่ง และแนวปฏิบัติที่เกี่ยวข้อง</p>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- แถบตัวเลขสรุปภาพรวม (Metrics) -->
+  <section class="metrics-strip" id="metrics">
+    <div class="container">
+      <div class="metrics-strip-grid">
+        <div class="metric-strip-item">
+          <div class="metric-strip-value" id="metricScopusCount">1,759</div>
+          <div class="metric-strip-label">ผลงานวิจัยตีพิมพ์ (Scopus)</div>
+          <div class="metric-strip-note">ข้อมูลสะสมในระบบ (2010–ปัจจุบัน)</div>
+        </div>
+        <div class="metric-strip-item">
+          <div class="metric-strip-value" id="metricCitationCount">24,420</div>
+          <div class="metric-strip-label">ยอดการอ้างอิงรวม</div>
+          <div class="metric-strip-note">อ้างอิงจากฐานข้อมูล Scopus</div>
+        </div>
+        <div class="metric-strip-item">
+          <div class="metric-strip-value" id="metricIpCount">-</div>
+          <div class="metric-strip-label">ข้อมูลทรัพย์สินทางปัญญา</div>
+          <div class="metric-strip-note">สิทธิบัตร อนุสิทธิบัตร และลิขสิทธิ์</div>
+        </div>
+        <div class="metric-strip-item">
+          <div class="metric-strip-value" id="metricCkpiProgress">-</div>
+          <div class="metric-strip-label">ความก้าวหน้าตัวชี้วัด (CKPI)</div>
+          <div class="metric-strip-note">ติดตามตามรอบการรายงาน</div>
+        </div>
       </div>
     </div>
   </section>
@@ -342,17 +307,9 @@
     </div>
   </section>
 
-  <!-- Footer -->
-  <footer class="footer" id="contact">
-    <div class="container footer-content">
-      <div>
-        <strong>SRD — Research Strategy and Risk Management Division</strong>
-        <p>งานบริหารยุทธศาสตร์การวิจัยและบริหารความเสี่ยง สำนักบริหารวิจัยและนวัตกรรม</p>
-      </div>
-      <p class="copyright">&copy; 2026 SRD Portal. All rights reserved.</p>
-    </div>
-  </footer>
+  <div id="siteFooter"></div>
 
   <script src="js/main.js"></script>
+  <script src="js/layout.js"></script>
 </body>
 </html>
