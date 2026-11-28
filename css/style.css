@@ -16,6 +16,11 @@
   padding: 0;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 body {
   font-family: 'Bai Jamjuree', sans-serif;
   background-color: var(--bg-light);
@@ -29,14 +34,18 @@ body {
   padding: 0 20px;
 }
 
-/* 1. Top Utility Bar */
+/* 1. Top Utility Bar: แสดงเมื่ออยู่บนสุด และซ่อนเมื่อเลื่อนลง */
 .top-bar {
   background-color: var(--navy-dark);
   color: #E2E8F0;
   font-size: 0.84rem;
   padding: 8px 0;
   position: relative;
-  z-index: 120;
+  z-index: 150;
+}
+
+.top-bar.is-hidden-on-scroll {
+  display: none;
 }
 
 .top-bar .container {
@@ -177,15 +186,31 @@ body {
   }
 }
 
-/* 2. Main Navigation */
+/* 2. Main Navigation: เลื่อนตามปกติเมื่ออยู่บนสุด และเกาะชิดขอบบนสุดเมื่อเลื่อนลง */
 .navbar {
   background-color: var(--white);
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 4px solid var(--accent-orange);
   padding: 16px 0;
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  position: relative;
+  z-index: 140;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.navbar.is-scrolled {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  border-bottom-color: var(--accent-orange);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+body.has-fixed-navbar .hero-slider,
+body.has-fixed-navbar .quick-services,
+body.has-fixed-navbar .news-detail-section,
+body.has-fixed-navbar .publications-section {
+  margin-top: 106px;
 }
 
 .navbar .container {
@@ -238,21 +263,86 @@ body {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
 }
 
-.nav-links a {
+.nav-links a,
+.nav-dropdown-toggle {
+  background: none;
+  border: none;
+  font-family: inherit;
   text-decoration: none;
   color: var(--text-dark);
   font-weight: 500;
   font-size: 0.95rem;
   line-height: 1.2;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 2px;
   transition: color 0.2s;
 }
 
 .nav-links a:hover,
-.nav-links a.active {
+.nav-links a.active,
+.nav-dropdown-toggle:hover,
+.nav-dropdown.open .nav-dropdown-toggle {
   color: var(--accent-orange);
+}
+
+.nav-dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 250px;
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  border-top: 3px solid var(--accent-orange);
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+  padding: 8px 0;
+  margin-top: 6px;
+  display: none;
+  flex-direction: column;
+  z-index: 200;
+}
+
+/* เชื่อมพื้นที่ว่างด้านบนเมนูย่อยไม่ให้เมาส์หลุดตอนเลื่อนลงมา */
+.dropdown-menu::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 0;
+  right: 0;
+  height: 8px;
+}
+
+.nav-dropdown.open .dropdown-menu {
+  display: flex;
+}
+
+.dropdown-menu a {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.dropdown-menu a:hover {
+  background-color: var(--bg-light);
+  color: var(--accent-orange);
+}
+
+@media (hover: hover) and (min-width: 769px) {
+  .nav-dropdown:hover .dropdown-menu {
+    display: flex;
+  }
 }
 
 @media (max-width: 576px) {
@@ -1282,4 +1372,287 @@ body {
     grid-template-columns: 1fr;
     gap: 24px;
   }
+}
+
+/* ==========================================
+   หน้าอ่านรายละเอียดข่าว (news-detail.html)
+   ========================================== */
+.news-detail-section {
+  padding: 48px 0 72px;
+  min-height: 60vh;
+  background-color: var(--bg-light);
+}
+
+.news-detail-card {
+  max-width: 880px;
+  margin: 0 auto;
+  background-color: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 36px;
+  box-shadow: 0 6px 24px rgba(34, 61, 126, 0.08);
+}
+
+.news-back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: var(--primary-navy);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.news-back-link:hover {
+  color: var(--accent-orange);
+}
+
+.news-meta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 12px;
+}
+
+.news-category-badge {
+  background-color: rgba(243, 108, 33, 0.12);
+  color: var(--accent-orange);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.news-detail-title {
+  color: var(--primary-navy);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 24px;
+}
+
+.news-detail-cover {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 24px;
+  display: block;
+}
+
+.news-detail-body {
+  color: var(--text-dark);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.news-detail-body p,
+.news-detail-body h2,
+.news-detail-body h3 {
+  margin-bottom: 16px;
+}
+
+.news-detail-body h2,
+.news-detail-body h3 {
+  color: var(--primary-navy);
+  line-height: 1.4;
+}
+
+.news-detail-body img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 16px 0;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .news-detail-section {
+    padding: 32px 0 52px;
+  }
+  .news-detail-card {
+    padding: 24px 18px;
+  }
+  .news-detail-title {
+    font-size: 1.4rem;
+  }
+}
+
+/* ==========================================
+   หน้าติดต่อเรา (contact.html)
+   ========================================== */
+.contact-modern-page {
+  background-color: var(--bg-light);
+  padding-bottom: 64px;
+}
+
+.contact-hero {
+  background-color: var(--white);
+  border-bottom: 1px solid var(--border-color);
+  padding: 40px 0 32px;
+  margin-bottom: 32px;
+}
+
+.contact-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-orange);
+  margin-bottom: 6px;
+}
+
+.contact-hero h1 {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.contact-hero p {
+  font-size: 0.96rem;
+  color: var(--text-muted);
+}
+
+.contact-split-modern {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 36px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .contact-split-modern {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+.contact-details-clean {
+  background-color: var(--white);
+  border-radius: 12px;
+  padding: 28px;
+  border-left: 4px solid var(--accent-orange);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
+
+.contact-detail-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.contact-detail-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.contact-detail-item:first-child {
+  padding-top: 0;
+}
+
+.contact-detail-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.contact-detail-row .contact-detail-item {
+  border-bottom: 1px solid var(--border-color);
+}
+
+@media (max-width: 576px) {
+  .contact-detail-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.contact-detail-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-orange);
+  margin-bottom: 4px;
+}
+
+.contact-detail-item p {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  line-height: 1.55;
+}
+
+.contact-detail-item a {
+  color: var(--primary-navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contact-detail-item a:hover {
+  color: var(--accent-orange);
+}
+
+.contact-visual-clean {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-photo-frame {
+  margin: 0;
+}
+
+.contact-photo-frame img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+.contact-photo-frame figcaption {
+  margin-top: 10px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.contact-visual-placeholder {
+  min-height: 260px;
+  border-radius: 12px;
+  border: 1.5px dashed #CBD5E1;
+  background-color: rgba(255, 255, 255, 0.7);
+  padding: 24px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  color: var(--primary-navy);
+  font-weight: 600;
+}
+
+.contact-visual-placeholder small {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.contact-location-strip {
+  margin-top: 28px;
+  padding: 22px 28px;
+  background-color: var(--white);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.contact-location-strip h2 {
+  font-size: 1.15rem;
+  color: var(--primary-navy);
+  margin-bottom: 4px;
+}
+
+.contact-location-strip p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
 }

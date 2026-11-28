@@ -49,11 +49,35 @@
     </a>
 
     <nav class="nav-links" aria-label="เมนูหลัก">
-      <a href="index.html">หน้าหลัก</a>
-      <a href="index.html#services">ข้อมูลและบริการ</a>
-      <a href="publications.html">ผลงานวิจัยตีพิมพ์</a>
-      <a href="index.html#updates">ข่าวสารและเอกสาร</a>
-      <a href="index.html#events">ปฏิทินกิจกรรม</a>
+      <a href="index.html" class="nav-link active">หน้าหลัก</a>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-toggle" aria-expanded="false">
+          เกี่ยวกับเรา <span class="caret">&#9662;</span>
+        </button>
+        <div class="dropdown-menu">
+          <a href="about.html#pledge">พระปณิธาน</a>
+          <a href="about.html#message">สารผู้บริหาร</a>
+          <a href="about.html#structure">โครงสร้างงาน</a>
+          <a href="about.html#mission">ภารกิจ บทบาทและหน้าที่</a>
+        </div>
+      </div>
+
+      <div class="nav-dropdown">
+        <button type="button" class="nav-dropdown-toggle" aria-expanded="false">
+          ข้อมูลและบริการวิชาการ <span class="caret">&#9662;</span>
+        </button>
+        <div class="dropdown-menu">
+          <a href="publications.html?level=international">ผลงานวิจัยตีพิมพ์ระดับนานาชาติ</a>
+          <a href="publications.html?level=national">ผลงานวิจัยตีพิมพ์ระดับชาติ</a>
+          <a href="ip.html">ข้อมูลทรัพย์สินทางปัญญา</a>
+          <a href="kpi.html">รายงานความคืบหน้าตัวชี้วัด</a>
+          <a href="regulations.html">กฎหมายที่เกี่ยวข้อง</a>
+        </div>
+      </div>
+
+      <a href="systems.html" class="nav-link">ระบบสารสนเทศ</a>
+      <a href="contact.html" class="nav-link">ติดต่อเรา</a>
     </nav>
   </div>
 </header>
