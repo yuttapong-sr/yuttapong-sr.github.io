@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>กฎหมาย ระเบียบ และคำสั่ง | งานบริหารยุทธศาสตร์การวิจัยและบริหารความเสี่ยง</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="siteHeader"></div>
+
+  <main class="academic-page">
+    <!-- ส่วนหัวหน้าย่อยแบบมินิมอลทันสมัย -->
+    <section class="page-banner-header">
+      <div class="container">
+        <nav class="page-breadcrumb" aria-label="ตำแหน่งหน้าปัจจุบัน">
+          <a href="index.html">หน้าหลัก</a>
+          <span>/</span>
+          <span>ข้อมูลและบริการวิชาการ</span>
+          <span>/</span>
+          <span class="current">กฎหมาย ระเบียบ และคำสั่ง</span>
+        </nav>
+        <div class="page-banner-title-group">
+          <span class="about-kicker">ACADEMIC DATA &amp; SERVICES</span>
+          <h1>ข้อมูลและบริการวิชาการ</h1>
+          <p>งานบริหารยุทธศาสตร์การวิจัยและบริหารความเสี่ยง สำนักบริหารวิจัยและนวัตกรรม ราชวิทยาลัยจุฬาภรณ์</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- เนื้อหากฎหมาย ระเบียบ และคำสั่ง -->
+    <section id="regulations" class="regulations-section">
+      <div class="container">
+        <div class="regulations-panel">
+          <div class="regulations-header">
+            <span class="regulations-eyebrow">LAWS, REGULATIONS &amp; ORDERS</span>
+            <h2>กฎหมาย ระเบียบ และคำสั่ง</h2>
+            <p>รวบรวมกฎหมาย ข้อบังคับ ระเบียบ ประกาศ คำสั่ง และแนวปฏิบัติที่เกี่ยวข้องกับการบริหารจัดการงานวิจัย นวัตกรรม และบริหารความเสี่ยง</p>
+          </div>
+
+          <!-- แถบค้นหาและตัวกรองหมวดหมู่ -->
+          <div class="reg-toolbar">
+            <div class="reg-search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="regSearchInput"
+                placeholder="ค้นหาชื่อกฎหมาย ระเบียบ ประกาศ หรือปี พ.ศ. ..."
+                aria-label="ค้นหากฎหมาย ระเบียบ และคำสั่ง"
+              />
+            </div>
+
+            <div class="reg-filter-tabs" role="tablist" aria-label="กรองตามประเภทเอกสาร">
+              <button type="button" class="reg-tab active" data-category="all">ทั้งหมด</button>
+              <button type="button" class="reg-tab" data-category="law">กฎหมาย / พ.ร.บ.</button>
+              <button type="button" class="reg-tab" data-category="regulation">ข้อบังคับ / ระเบียบ</button>
+              <button type="button" class="reg-tab" data-category="order">ประกาศ / คำสั่ง</button>
+              <button type="button" class="reg-tab" data-category="guideline">แนวปฏิบัติ / มาตรฐาน</button>
+            </div>
+          </div>
+
+          <div class="reg-result-meta">
+            แสดงรายการทั้งหมด <strong id="regCount">6</strong> รายการ
+          </div>
+
+          <!-- รายการเอกสาร -->
+          <div class="reg-list" id="regList">
+            <article class="reg-item" data-category="law">
+              <div class="reg-item-main">
+                <div class="reg-item-badges">
+                  <span class="reg-badge reg-badge--law">กฎหมาย / พ.ร.บ.</span>
+                  <span class="reg-year">พ.ศ. 2559</span>
+                </div>
+                <h3>พระราชบัญญัติราชวิทยาลัยจุฬาภรณ์ พ.ศ. 2559 และที่แก้ไขเพิ่มเติม</h3>
+                <p>กรอบกฎหมายหลักในการจัดตั้ง อำนาจหน้าที่ และการบริหารจัดการด้านวิชาการ การวิจัย และการบริการสุขภาพของราชวิทยาลัยจุฬาภรณ์</p>
+              </div>
+              <div class="reg-item-actions">
+                <a href="#" class="reg-btn-download" target="_blank" rel="noopener noreferrer">
+                  เปิดดูเอกสาร (PDF)
+                </a>
+              </div>
+            </article>
+
+            <article class="reg-item" data-category="law">
+              <div class="reg-item-main">
+                <div class="reg-item-badges">
+                  <span class="reg-badge reg-badge--law">กฎหมาย / พ.ร.บ.</span>
+                  <span class="reg-year">พ.ศ. 2564</span>
+                </div>
+                <h3>พระราชบัญญัติส่งเสริมการใช้ประโยชน์ผลงานวิจัยและนวัตกรรม พ.ศ. 2564</h3>
+                <p>หลักเกณฑ์การเป็นเจ้าของผลงานวิจัยและนวัตกรรม การบริหารจัดการทรัพย์สินทางปัญญา และการนำผลงานวิจัยไปใช้ประโยชน์</p>
+              </div>
+              <div class="reg-item-actions">
+                <a href="#" class="reg-btn-download" target="_blank" rel="noopener noreferrer">
+                  เปิดดูเอกสาร (PDF)
+                </a>
+              </div>
+            </article>
+
+            <article class="reg-item" data-category="regulation">
+              <div class="reg-item-main">
+                <div class="reg-item-badges">
+                  <span class="reg-badge reg-badge--regulation">ข้อบังคับ / ระเบียบ</span>
+                  <span class="reg-year">พ.ศ. 2566</span>
+                </div>
+                <h3>ข้อบังคับราชวิทยาลัยจุฬาภรณ์ ว่าด้วยการบริหารงานวิจัยและนวัตกรรม</h3>
+                <p>หลักเกณฑ์และแนวทางการบริหารทุนอุดหนุนการวิจัย การดำเนินโครงการวิจัย และการกำกับดูแลมาตรฐานการวิจัยของส่วนงาน</p>
+              </div>
+              <div class="reg-item-actions">
+                <a href="#" class="reg-btn-download" target="_blank" rel="noopener noreferrer">
+                  เปิดดูเอกสาร (PDF)
+                </a>
+              </div>
+            </article>
+
+            <article class="reg-item" data-category="regulation">
+              <div class="reg-item-main">
+                <div class="reg-item-badges">
+                  <span class="reg-badge reg-badge--regulation">ข้อบังคับ / ระเบียบ</span>
+                  <span class="reg-year">พ.ศ. 2567</span>
+                </div>
+                <h3>ระเบียบราชวิทยาลัยจุฬาภรณ์ ว่าด้วยการบริหารจัดการทรัพย์สินทางปัญญาและการจัดสรรผลประโยชน์</h3>
+                <p>แนวทางการยื่นขอรับความคุ้มครองสิทธิบัตร อนุสิทธิบัตร ลิขสิทธิ์ และหลักเกณฑ์การจัดสรรผลประโยชน์แก่ผู้ประดิษฐ์และหน่วยงาน</p>
+              </div>
+              <div class="reg-item-actions">
+                <a href="#" class="reg-btn-download" target="_blank" rel="noopener noreferrer">
+                  เปิดดูเอกสาร (PDF)
+                </a>
+              </div>
+            </article>
+
+            <article class="reg-item" data-category="order">
+              <div class="reg-item-main">
+                <div class="reg-item-badges">
+                  <span class="reg-badge reg-badge--order">ประกาศ / คำสั่ง</span>
+                  <span class="reg-year">พ.ศ. 2568</span>
+                </div>
+                <h3>ประกาศราชวิทยาลัยจุฬาภรณ์ เรื่อง หลักเกณฑ์การสนับสนุนค่าตีพิมพ์ผลงานวิจัยในวารสารวิชาการระดับนานาชาติ</h3>
+                <p>เงื่อนไขและอัตราการสนับสนุนค่าธรรมเนียมการตีพิมพ์ (APC) และเงินรางวัลผลงานตีพิมพ์ในฐานข้อมูล Scopus / Web of Science</p>
+              </div>
+              <div class="reg-item-actions">
+                <a href="#" class="reg-btn-download" target="_blank" rel="noopener noreferrer">
+                  เปิดดูเอกสาร (PDF)
+                </a>
+              </div>
+            </article>
+
+            <article class="reg-item" data-category="guideline">
+              <div class="reg-item-main">
+                <div class="reg-item-badges">
+                  <span class="reg-badge reg-badge--guideline">แนวปฏิบัติ / มาตรฐาน</span>
+                  <span class="reg-year">พ.ศ. 2568</span>
+                </div>
+                <h3>แนวปฏิบัติการบริหารความเสี่ยงและการควบคุมภายในด้านการวิจัยและนวัตกรรม</h3>
+                <p>คู่มือและกรอบการประเมินความเสี่ยง การจัดทำแผนบริหารความเสี่ยง และการรายงานผลการควบคุมภายในของสำนักบริหารวิจัยและนวัตกรรม</p>
+              </div>
+              <div class="reg-item-actions">
+                <a href="#" class="reg-btn-download" target="_blank" rel="noopener noreferrer">
+                  เปิดดูเอกสาร (PDF)
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- ข้อความเมื่อค้นหาไม่พบ -->
+          <div class="reg-empty-state" id="regEmptyState" hidden>
+            <p>ไม่พบรายการกฎหมาย ระเบียบ หรือคำสั่งที่ตรงกับคำค้นหา</p>
+            <button type="button" id="regResetBtn" class="reg-reset-btn">ล้างตัวกรองทั้งหมด</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const searchInput = document.getElementById('regSearchInput');
+      const filterTabs = document.querySelectorAll('.reg-tab');
+      const items = Array.from(document.querySelectorAll('.reg-item'));
+      const countEl = document.getElementById('regCount');
+      const emptyState = document.getElementById('regEmptyState');
+      const resetBtn = document.getElementById('regResetBtn');
+
+      let activeCategory = 'all';
+
+      function filterDocuments() {
+        const keyword = (searchInput.value || '').trim().toLowerCase();
+        let visibleCount = 0;
+
+        items.forEach((item) => {
+          const itemCat = item.getAttribute('data-category');
+          const text = item.textContent.toLowerCase();
+          const matchCategory = activeCategory === 'all' || itemCat === activeCategory;
+          const matchKeyword = !keyword || text.includes(keyword);
+
+          if (matchCategory && matchKeyword) {
+            item.hidden = false;
+            visibleCount += 1;
+          } else {
+            item.hidden = true;
+          }
+        });
+
+        countEl.textContent = visibleCount;
+        emptyState.hidden = visibleCount > 0;
+      }
+
+      filterTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          filterTabs.forEach((btn) => btn.classList.remove('active'));
+          tab.classList.add('active');
+          activeCategory = tab.getAttribute('data-category') || 'all';
+          filterDocuments();
+        });
+      });
+
+      searchInput.addEventListener('input', filterDocuments);
+
+      resetBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        activeCategory = 'all';
+        filterTabs.forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-category') === 'all');
+        });
+        filterDocuments();
+      });
+    })();
+  </script>
+</body>
+</html>
