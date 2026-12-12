@@ -1,98 +1,193 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ผลงานวิจัยตีพิมพ์ | SRD Portal</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <style>
-    .dev-notice-section {
-      padding: 72px 0 96px;
-      min-height: 60vh;
-      display: flex;
-      align-items: center;
-    }
-
-    .dev-notice-card {
-      background-color: var(--white);
-      border: 1px solid var(--border-color);
-      border-top: 4px solid var(--primary-navy);
-      border-radius: 12px;
-      padding: 48px 36px;
-      text-align: center;
-      max-width: 720px;
-      margin: 0 auto;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
-    }
-
-    .dev-status-badge {
-      display: inline-block;
-      background-color: rgba(243, 108, 33, 0.14);
-      color: var(--accent-hover);
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-
-    .dev-notice-card h2 {
-      font-size: 1.65rem;
-      color: var(--primary-navy);
-      margin-bottom: 12px;
-      line-height: 1.35;
-    }
-
-    .dev-notice-card p {
-      font-size: 0.98rem;
-      color: var(--text-muted);
-      line-height: 1.7;
-      margin-bottom: 28px;
-    }
-
-    .dev-back-btn {
-      display: inline-block;
-      background-color: var(--primary-navy);
-      color: var(--white);
-      text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 600;
-      padding: 10px 22px;
-      border-radius: 8px;
-      transition: background-color 0.2s;
-    }
-
-    .dev-back-btn:hover {
-      background-color: var(--accent-orange);
-    }
-  </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ผลงานวิจัยตีพิมพ์ | งานบริหารยุทธศาสตร์การวิจัยและบริหารความเสี่ยง</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-
   <div id="siteHeader"></div>
 
-  <!-- Development Notice -->
-  <main class="dev-notice-section">
-    <div class="container">
-      <div class="dev-notice-card">
-        <span class="dev-status-badge">อยู่ระหว่างการพัฒนา</span>
-        <h2>ระบบแสดงข้อมูลผลงานวิจัยตีพิมพ์</h2>
-        <p>
-          ขณะนี้อยู่ระหว่างการพัฒนาระบบและเชื่อมโยงฐานข้อมูลผลงานวิจัยตีพิมพ์
-          เพื่ออำนวยความสะดวกในการสืบค้นและติดตามข้อมูลของหน่วยงาน
-          ขออภัยในความไม่สะดวกมา ณ ที่นี้
-        </p>
-        <a href="index.html" class="dev-back-btn">&lsaquo; กลับสู่หน้าหลัก</a>
+  <main class="academic-page">
+    <section class="page-banner-header">
+      <div class="container">
+        <nav class="page-breadcrumb" aria-label="ตำแหน่งหน้าปัจจุบัน">
+          <a href="index.html">หน้าหลัก</a>
+          <span>/</span>
+          <span>ข้อมูลและบริการวิชาการ</span>
+          <span>/</span>
+          <span class="current" id="pubBreadcrumbCurrent">ผลงานวิจัยตีพิมพ์ระดับนานาชาติ</span>
+        </nav>
+        <div class="page-banner-title-group">
+          <span class="about-kicker">ACADEMIC DATA &amp; SERVICES</span>
+          <h1>ข้อมูลและบริการวิชาการ</h1>
+          <p>งานบริหารยุทธศาสตร์การวิจัยและบริหารความเสี่ยง สำนักบริหารวิจัยและนวัตกรรม ราชวิทยาลัยจุฬาภรณ์</p>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <section class="publications-section">
+      <div class="container">
+        <div class="publications-panel">
+          <div class="publications-header">
+            <span class="pub-eyebrow" id="pubEyebrow">SCOPUS PUBLICATIONS • ALL DOCUMENT TYPES</span>
+            <h2 id="pubPageTitle">ผลงานวิจัยตีพิมพ์ระดับนานาชาติ</h2>
+            <p id="pubPageSubtitle">ค้นหาและวิเคราะห์ผลงานวิจัยตีพิมพ์ทุกประเภทเอกสารจากฐานข้อมูล Elsevier Scopus ของราชวิทยาลัยจุฬาภรณ์</p>
+          </div>
+
+          <!-- แถบสรุปภาพรวมผลงาน -->
+          <div class="pub-kpi-strip" id="pubKpiStrip" hidden>
+            <div class="pub-kpi-box">
+              <strong id="kpiTotalScopus">0</strong>
+              <span>ผลงานทั้งหมดใน Scopus</span>
+            </div>
+            <div class="pub-kpi-box">
+              <strong id="kpiLoadedCount">0</strong>
+              <span>รายการที่ดึงมาแล้ว</span>
+            </div>
+            <div class="pub-kpi-box">
+              <strong id="kpiTotalCitations">0</strong>
+              <span>การอ้างอิงรวม (Citations)</span>
+            </div>
+            <div class="pub-kpi-box">
+              <strong id="kpiFiveYearTotal">0</strong>
+              <span>ผลงานย้อนหลัง 5 ปี (ที่ดึงมา)</span>
+            </div>
+          </div>
+
+          <!-- Data Visualization: กราฟแท่งซ้อน Quartile (5 ปีย้อนหลัง) + Subject Area -->
+          <div class="pub-viz-grid" id="pubVizGrid" hidden>
+            <div class="pub-viz-card">
+              <div class="pub-viz-header">
+                <div>
+                  <h3>จำนวนผลงานรายปี ย้อนหลัง 5 ปี (แบ่งตาม Quartile)</h3>
+                  <p id="pubVizRangeLabel">คลิกแท่งปีเพื่อกรองรายการผลงาน</p>
+                </div>
+                <button type="button" id="pubClearYearChartBtn" class="pub-clear-filter-btn" hidden>
+                  ล้างปีที่เลือก
+                </button>
+              </div>
+
+              <div class="pub-q-legend" aria-label="คำอธิบายสี Quartile">
+                <span><i class="q-dot q-dot--q1"></i>Q1</span>
+                <span><i class="q-dot q-dot--q2"></i>Q2</span>
+                <span><i class="q-dot q-dot--q3"></i>Q3</span>
+                <span><i class="q-dot q-dot--q4"></i>Q4</span>
+                <span><i class="q-dot q-dot--na"></i>N/A</span>
+              </div>
+
+              <div id="pubYearChart" class="pub-year-chart"></div>
+            </div>
+
+            <div class="pub-viz-card">
+              <div class="pub-viz-header">
+                <div>
+                  <h3>สัดส่วนสาขาวิชา (Subject Area)</h3>
+                  <p>คลิกสาขาวิชาเพื่อกรองรายการผลงาน</p>
+                </div>
+                <button type="button" id="pubClearSubjectBtn" class="pub-clear-filter-btn" hidden>
+                  ล้างสาขาวิชา
+                </button>
+              </div>
+              <div id="pubSubjectBreakdown" class="pub-subject-breakdown"></div>
+            </div>
+          </div>
+
+          <!-- ช่องค้นหาหลัก -->
+          <div class="pub-search-hero">
+            <div class="reg-search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="pubSearchInput"
+                placeholder="ค้นหาชื่อเรื่อง ชื่อผู้แต่ง หน่วยงาน วารสาร สาขาวิชา หรือ DOI..."
+                aria-label="ค้นหาผลงานวิจัยตีพิมพ์"
+              />
+            </div>
+          </div>
+
+          <div id="pubStatusBox" class="pub-status-box" role="status">
+            กำลังโหลดข้อมูลผลงานวิจัยตีพิมพ์...
+          </div>
+
+          <!-- เลย์เอาต์ 2 คอลัมน์: Filter ซ้าย + รายการขวา -->
+          <div class="pub-layout-grid" id="pubLayoutGrid" hidden>
+            <aside class="pub-sidebar" aria-label="ตัวกรองผลงานวิจัย">
+              <div class="pub-filter-group">
+                <div class="pub-filter-title-row">
+                  <h4>Filter</h4>
+                  <button type="button" id="pubResetAllBtn" class="pub-link-reset">รีเซ็ตทั้งหมด</button>
+                </div>
+              </div>
+
+              <div class="pub-filter-group">
+                <h5>Document Type</h5>
+                <div class="pub-facet-list" id="pubDocTypeFacets"></div>
+              </div>
+
+              <div class="pub-filter-group">
+                <h5>Published Year (ทุกปีที่ตีพิมพ์)</h5>
+                <div class="pub-facet-list pub-facet-list--scroll" id="pubYearFacets"></div>
+              </div>
+
+              <div class="pub-filter-group">
+                <h5>Quartile</h5>
+                <div class="pub-facet-list" id="pubQuartileFacets"></div>
+              </div>
+
+              <div class="pub-filter-group">
+                <h5>Subject Area</h5>
+                <div class="pub-facet-list pub-facet-list--scroll" id="pubSubjectFacets"></div>
+              </div>
+
+              <div class="pub-filter-group">
+                <h5>Affiliations</h5>
+                <div class="pub-facet-list pub-facet-list--scroll" id="pubAffiliationFacets"></div>
+              </div>
+            </aside>
+
+            <div class="pub-results-col">
+              <div class="pub-results-toolbar">
+                <div class="pub-results-count">
+                  <span>แสดง <strong id="pubTotalCount">0</strong> รายการ</span>
+                  <span class="pub-source-note" id="pubSourceNote">Elsevier Scopus API</span>
+                </div>
+
+                <div class="pub-sort-wrap">
+                  <label for="pubSortSelect">Sort by</label>
+                  <select id="pubSortSelect" class="pub-select">
+                    <option value="newest">Year (newest)</option>
+                    <option value="oldest">Year (oldest)</option>
+                    <option value="citations">Citations (highest)</option>
+                    <option value="quartile">Quartile (Q1 &rarr; N/A)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="pubList" class="pub-list"></div>
+
+              <div class="pub-pagination-wrap" id="pubPaginationWrap" hidden>
+                <nav class="pub-pagination-bar" id="pubPaginationBar" aria-label="การแบ่งหน้าผลงานวิจัย"></nav>
+                <p class="pub-pagination-summary" id="pubPaginationSummary"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div id="siteFooter"></div>
 
-  <script src="js/main.js"></script>
   <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/publications.js" defer></script>
 </body>
 </html>
