@@ -1145,13 +1145,20 @@ body.has-fixed-navbar .academic-page {
 }
 
 .cal-day:hover:not(.empty) {
-  background-color: var(--bg-light);
+  background-color: rgba(34, 61, 126, 0.08);
+  color: var(--primary-navy);
+  font-weight: 600;
 }
 
 .cal-day.today {
   background-color: var(--primary-navy);
   color: var(--white);
   font-weight: 700;
+}
+
+.cal-day.today:hover {
+  background-color: var(--navy-dark);
+  color: var(--white);
 }
 
 .cal-day.has-event::after {
