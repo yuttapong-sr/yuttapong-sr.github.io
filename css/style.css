@@ -2887,12 +2887,13 @@ a.contact-quick-card:hover .contact-icon-wrap {
   color: var(--text-muted);
 }
 
-/* Visualization Grid */
+/* Visualization Grid: ฟอร์แมตและสัดส่วนสมดุลกันทั้ง 2 ฝั่ง */
 .pub-viz-grid {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
+  grid-template-columns: 1fr 1.15fr;
   gap: 18px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
+  align-items: stretch;
 }
 
 @media (max-width: 960px) {
@@ -2902,35 +2903,50 @@ a.contact-quick-card:hover .contact-icon-wrap {
 }
 
 .pub-viz-card {
-  background: linear-gradient(180deg, #FAFCFF 0%, #FFFFFF 100%);
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFCFF 100%);
   border: 1px solid var(--border-color);
   border-radius: 14px;
-  padding: 20px 22px;
+  padding: 18px 20px;
+  box-shadow: 0 6px 20px rgba(34, 61, 126, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 300px;
+}
+
+.pub-viz-title,
+.pub-treemap-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--primary-navy);
+  line-height: 1.35;
+  margin-bottom: 10px;
 }
 
 .pub-viz-header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 12px;
   margin-bottom: 12px;
 }
 
 .pub-viz-header h3 {
-  font-size: 1rem;
+  font-size: 1.02rem;
   font-weight: 700;
   color: var(--primary-navy);
-  margin: 0 0 2px;
+  margin: 0;
 }
 
 .pub-viz-header p {
   font-size: 0.82rem;
   color: var(--text-muted);
-  margin: 0;
+  margin: 2px 0 0;
 }
 
 .pub-clear-filter-btn {
-  padding: 5px 11px;
+  padding: 6px 12px;
   border-radius: 8px;
   border: 1px solid var(--accent-orange);
   background-color: rgba(243, 108, 33, 0.08);
@@ -2940,6 +2956,7 @@ a.contact-quick-card:hover .contact-icon-wrap {
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  transition: all 0.2s ease;
 }
 
 .pub-clear-filter-btn:hover {
@@ -2947,21 +2964,23 @@ a.contact-quick-card:hover .contact-icon-wrap {
   color: var(--white);
 }
 
-/* Quartile Legend & Stacked Bar */
+/* Quartile Legend & Stacked Bar (ฝั่งซ้าย) */
 .pub-q-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  font-size: 0.78rem;
+  gap: 14px;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-muted);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border-color);
 }
 
 .pub-q-legend span {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
 }
 
 .q-dot {
@@ -2979,44 +2998,52 @@ a.contact-quick-card:hover .contact-icon-wrap {
 
 .pub-year-chart {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
   align-items: end;
-  min-height: 156px;
+  flex: 1;
+  min-height: 205px;
+  padding-top: 8px;
 }
 
 .pub-bar-col {
   background: none;
-  border: none;
-  padding: 6px 4px 4px;
-  border-radius: 10px;
+  border: 1px solid transparent;
+  padding: 8px 6px 6px;
+  border-radius: 12px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   font-family: inherit;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
-.pub-bar-col:hover,
-.pub-bar-col.is-selected {
-  background-color: rgba(34, 61, 126, 0.06);
+.pub-bar-col:hover {
+  background-color: rgba(34, 61, 126, 0.05);
+  border-color: rgba(34, 61, 126, 0.14);
   transform: translateY(-2px);
 }
 
+.pub-bar-col.is-selected {
+  background-color: rgba(34, 61, 126, 0.08);
+  border-color: var(--primary-navy);
+}
+
 .pub-bar-count {
-  font-size: 0.84rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--primary-navy);
 }
 
 .pub-bar-track {
   width: 100%;
-  max-width: 46px;
-  height: 96px;
-  background-color: #EEF2F7;
-  border-radius: 7px 7px 3px 3px;
+  max-width: 56px;
+  height: 145px;
+  background-color: #F1F5F9;
+  border-radius: 8px 8px 4px 4px;
+  padding: 3px;
   display: flex;
   align-items: flex-end;
   overflow: hidden;
@@ -3027,7 +3054,7 @@ a.contact-quick-card:hover .contact-icon-wrap {
   display: flex;
   flex-direction: column-reverse;
   overflow: hidden;
-  border-radius: 7px 7px 0 0;
+  border-radius: 6px 6px 2px 2px;
 }
 
 .pub-stack-seg {
@@ -3042,9 +3069,96 @@ a.contact-quick-card:hover .contact-icon-wrap {
 .pub-stack-seg--na { background-color: #94A3B8; }
 
 .pub-bar-year {
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--text-dark);
+}
+
+.pub-bar-col.is-selected .pub-bar-year {
+  color: var(--primary-navy);
+  font-weight: 700;
+}
+
+/* Subject Treemap (ฝั่งขวา): ชิดกันสนิท ไม่เว้น space และสูงสมดุลกับฝั่งซ้าย */
+.pub-treemap {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  flex: 1;
+  min-height: 225px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.pub-treemap-tile {
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 0;
+  padding: 9px 11px;
+  color: var(--white);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 4px;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: filter 0.16s ease, box-shadow 0.16s ease;
+}
+
+.pub-treemap-tile:last-child {
+  border-bottom: none;
+}
+
+.pub-treemap-tile:hover {
+  filter: brightness(1.07);
+}
+
+.pub-treemap-tile.is-active {
+  box-shadow: inset 0 0 0 3px var(--accent-orange);
+}
+
+.pub-treemap-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.28;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.pub-treemap-count {
+  font-size: 0.76rem;
+  font-weight: 700;
+  align-self: flex-end;
+  line-height: 1.2;
+}
+
+@media (max-width: 600px) {
+  .pub-viz-card {
+    padding: 16px;
+    min-height: auto;
+  }
+
+  .pub-year-chart {
+    gap: 6px;
+    min-height: 160px;
+  }
+
+  .pub-bar-track {
+    max-width: 38px;
+    height: 100px;
+  }
+
+  .pub-treemap {
+    min-height: 180px;
+  }
 }
 
 /* Subject Breakdown */
@@ -3264,9 +3378,11 @@ a.contact-quick-card:hover .contact-icon-wrap {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  padding-bottom: 14px;
-  margin-bottom: 18px;
-  border-bottom: 1px solid var(--border-color);
+  padding: 11px 16px;
+  margin-bottom: 16px;
+  background-color: #FAFCFF;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
 }
 
 .pub-results-count {
@@ -3274,17 +3390,13 @@ a.contact-quick-card:hover .contact-icon-wrap {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--text-muted);
 }
 
 .pub-results-count strong {
   color: var(--primary-navy);
-}
-
-.pub-source-note {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  font-size: 1rem;
 }
 
 .pub-sort-wrap {
@@ -3301,21 +3413,22 @@ a.contact-quick-card:hover .contact-icon-wrap {
 }
 
 .pub-select {
-  padding: 8px 12px;
+  padding: 7px 12px;
   border: 1px solid #CBD5E1;
   border-radius: 8px;
   font-family: inherit;
   font-size: 0.86rem;
   font-weight: 600;
   color: var(--primary-navy);
-  background-color: #F8FAFC;
+  background-color: var(--white);
   cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .pub-select:focus {
   outline: none;
-  background-color: var(--white);
   border-color: var(--primary-navy);
+  box-shadow: 0 0 0 3px rgba(34, 61, 126, 0.1);
 }
 
 /* การ์ดแสดงรายการผลงานสไตล์กระชับ เรียงแนวตั้งตรงกัน */
@@ -3329,7 +3442,7 @@ a.contact-quick-card:hover .contact-icon-wrap {
   background-color: var(--white);
   border: 1px solid var(--border-color);
   border-radius: 10px;
-  padding: 14px 18px;
+  padding: 15px 18px;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -3344,7 +3457,9 @@ a.contact-quick-card:hover .contact-icon-wrap {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  padding-bottom: 8px;
   margin-bottom: 8px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
 }
 
 .pub-compact-index {
@@ -3383,12 +3498,12 @@ a.contact-quick-card:hover .contact-icon-wrap {
 
 .pub-compact-row {
   display: grid;
-  grid-template-columns: 98px 1fr;
+  grid-template-columns: 108px minmax(0, 1fr);
   gap: 12px;
   align-items: baseline;
-  padding: 2.5px 0;
+  padding: 3px 0;
   font-size: 0.86rem;
-  line-height: 1.42;
+  line-height: 1.45;
 }
 
 .pub-compact-label {
@@ -3398,15 +3513,20 @@ a.contact-quick-card:hover .contact-icon-wrap {
 }
 
 .pub-compact-title {
-  font-size: 0.92rem;
+  font-size: 0.93rem;
   font-weight: 700;
   color: var(--primary-navy);
-  line-height: 1.4;
+  line-height: 1.42;
 }
 
 .pub-compact-val {
   color: var(--text-dark);
   word-break: break-word;
+}
+
+.pub-issn-val {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
 }
 
 .pub-empty-inline {
@@ -3497,6 +3617,26 @@ a.contact-quick-card:hover .contact-icon-wrap {
 
 .pub-pagination-summary strong {
   color: var(--primary-navy);
+}
+
+.pub-link-token {
+  display: inline;
+  padding: 1px 4px;
+  margin: 0 -1px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.pub-link-token.is-linked-hover {
+  background-color: rgba(243, 108, 33, 0.16);
+  color: #223D7E;
+  box-shadow: inset 0 -2px 0 #F36C21;
+  font-weight: 600;
+}
+
+.pub-link-token.is-linked-hover sup {
+  color: #F36C21;
 }
 
 @media (max-width: 600px) {

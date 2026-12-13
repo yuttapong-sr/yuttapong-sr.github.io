@@ -39,39 +39,10 @@
             <p id="pubPageSubtitle">ค้นหาและวิเคราะห์ผลงานวิจัยตีพิมพ์ทุกประเภทเอกสารจากฐานข้อมูล Elsevier Scopus ของราชวิทยาลัยจุฬาภรณ์</p>
           </div>
 
-          <!-- แถบสรุปภาพรวมผลงาน -->
-          <div class="pub-kpi-strip" id="pubKpiStrip" hidden>
-            <div class="pub-kpi-box">
-              <strong id="kpiTotalScopus">0</strong>
-              <span>ผลงานทั้งหมดใน Scopus</span>
-            </div>
-            <div class="pub-kpi-box">
-              <strong id="kpiLoadedCount">0</strong>
-              <span>รายการที่ดึงมาแล้ว</span>
-            </div>
-            <div class="pub-kpi-box">
-              <strong id="kpiTotalCitations">0</strong>
-              <span>การอ้างอิงรวม (Citations)</span>
-            </div>
-            <div class="pub-kpi-box">
-              <strong id="kpiFiveYearTotal">0</strong>
-              <span>ผลงานย้อนหลัง 5 ปี (ที่ดึงมา)</span>
-            </div>
-          </div>
-
-          <!-- Data Visualization: กราฟแท่งซ้อน Quartile (5 ปีย้อนหลัง) + Subject Area -->
+          <!-- Data Visualization: ซ้าย Quartile 5 ปี | ขวา Subject Area Treemap -->
           <div class="pub-viz-grid" id="pubVizGrid" hidden>
             <div class="pub-viz-card">
-              <div class="pub-viz-header">
-                <div>
-                  <h3>จำนวนผลงานรายปี ย้อนหลัง 5 ปี (แบ่งตาม Quartile)</h3>
-                  <p id="pubVizRangeLabel">คลิกแท่งปีเพื่อกรองรายการผลงาน</p>
-                </div>
-                <button type="button" id="pubClearYearChartBtn" class="pub-clear-filter-btn" hidden>
-                  ล้างปีที่เลือก
-                </button>
-              </div>
-
+              <div class="pub-viz-title">Publications by Year &amp; Quartile</div>
               <div class="pub-q-legend" aria-label="คำอธิบายสี Quartile">
                 <span><i class="q-dot q-dot--q1"></i>Q1</span>
                 <span><i class="q-dot q-dot--q2"></i>Q2</span>
@@ -84,16 +55,8 @@
             </div>
 
             <div class="pub-viz-card">
-              <div class="pub-viz-header">
-                <div>
-                  <h3>สัดส่วนสาขาวิชา (Subject Area)</h3>
-                  <p>คลิกสาขาวิชาเพื่อกรองรายการผลงาน</p>
-                </div>
-                <button type="button" id="pubClearSubjectBtn" class="pub-clear-filter-btn" hidden>
-                  ล้างสาขาวิชา
-                </button>
-              </div>
-              <div id="pubSubjectBreakdown" class="pub-subject-breakdown"></div>
+              <div class="pub-treemap-title">Publication by Subject Area</div>
+              <div id="pubSubjectTreemap" class="pub-treemap" aria-label="สัดส่วนผลงานตามสาขาวิชา"></div>
             </div>
           </div>
 
@@ -133,7 +96,7 @@
               </div>
 
               <div class="pub-filter-group">
-                <h5>Published Year (ทุกปีที่ตีพิมพ์)</h5>
+                <h5>Published Year</h5>
                 <div class="pub-facet-list pub-facet-list--scroll" id="pubYearFacets"></div>
               </div>
 
@@ -157,7 +120,6 @@
               <div class="pub-results-toolbar">
                 <div class="pub-results-count">
                   <span>แสดง <strong id="pubTotalCount">0</strong> รายการ</span>
-                  <span class="pub-source-note" id="pubSourceNote">Elsevier Scopus API</span>
                 </div>
 
                 <div class="pub-sort-wrap">
