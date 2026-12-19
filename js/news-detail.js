@@ -61,12 +61,51 @@ function renderPortableText(blocks) {
       if (block._type === 'image' && block.imageUrl) {
         const imgUrl = safeImageUrl(block.imageUrl, '?w=900&auto=format');
         if (!imgUrl) return '';
-        return `<img src="${imgUrl}" alt="${escapeHtml(block.alt || 'ภาพประกอบข่าว')}">`;
+        return `<img src="${imgUrl}" alt="${escapeHtml(block.alt || 'ภาพประกอบข่าว')}" loading="lazy">`;
       }
 
       return '';
     })
     .join('');
+}
+
+function renderGallerySection(gallery, title) {
+  if (!Array.isArray(gallery) || gallery.length === 0) return '';
+
+  const itemsHtml = gallery
+    .map((entry, idx) => {
+      const url = typeof entry === 'string' ? entry : entry?.url;
+      const caption = typeof entry === 'string' ? '' : entry?.caption;
+      const imgUrl = safeImageUrl(url, '?w=600&auto=format');
+      if (!imgUrl) return '';
+
+      const altText = caption
+        ? `${escapeHtml(title)} - ${escapeHtml(caption)}`
+        : `${escapeHtml(title)} - ภาพที่ ${idx + 1}`;
+      const captionHtml = caption
+        ? `<figcaption class="news-gallery-caption">${escapeHtml(caption)}</figcaption>`
+        : '';
+
+      return `
+        <figure class="news-gallery-item">
+          <img src="${imgUrl}" alt="${altText}" loading="lazy">
+          ${captionHtml}
+        </figure>
+      `;
+    })
+    .filter(Boolean)
+    .join('');
+
+  if (!itemsHtml) return '';
+
+  return `
+    <section class="news-gallery-section" aria-label="ภาพบรรยากาศเพิ่มเติม">
+      <h2 class="news-gallery-title">ภาพบรรยากาศเพิ่มเติม</h2>
+      <div class="news-gallery-grid">
+        ${itemsHtml}
+      </div>
+    </section>
+  `;
 }
 
 async function loadNewsDetail() {
@@ -95,6 +134,10 @@ async function loadNewsDetail() {
       body[]{
         ...,
         "imageUrl": asset->url
+      },
+      gallery[]{
+        caption,
+        "url": asset->url
       }
     }
   `;
@@ -132,6 +175,8 @@ async function loadNewsDetail() {
       renderPortableText(item.body) ||
       `<p>${escapeHtml(item.summary || 'ยังไม่มีรายละเอียดเนื้อหาเพิ่มเติม')}</p>`;
 
+    const galleryHtml = renderGallerySection(item.gallery, item.title);
+
     container.innerHTML = `
       <a href="index.html" class="news-back-link">&lsaquo; กลับสู่หน้าหลัก SRD Portal</a>
       <div class="news-meta-bar">
@@ -141,6 +186,7 @@ async function loadNewsDetail() {
       <h1 class="news-detail-title">${escapeHtml(item.title)}</h1>
       ${coverHtml}
       <div class="news-detail-body">${bodyHtml}</div>
+      ${galleryHtml}
     `;
   } catch (err) {
     console.error('โหลดรายละเอียดข่าวไม่สำเร็จ:', err);

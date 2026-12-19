@@ -5,6 +5,8 @@
   const SCOPUS_API_KEY = '6000648f4dca96aea4f7227f3ed61154';
   const AFFILIATION_ID = '60022464';
   const PAGE_SIZE = 25;
+  const FETCH_BATCH_SIZE = 200; // ดึงรอบละ 200 รายการ (Scopus Search API รองรับสูงสุดต่อคำขอ)
+  const FETCH_CONCURRENCY = 3;
   const ABSTRACT_CONCURRENCY = 5;
   const QUARTILE_ORDER = ['Q1', 'Q2', 'Q3', 'Q4', 'N/A'];
 
@@ -67,13 +69,14 @@
   const metricsByIssn = new Map();
   const metricsByTitle = new Map();
 
-  const pageCache = new Map();
   const abstractDetailCache = new Map();
-  const enrichedPages = new Set();
+  const enrichedPageKeys = new Set();
 
+  let allPublications = [];
   let totalScopusResults = 0;
   let currentPage = 1;
   let isFetching = false;
+  let isEnriching = false;
 
   let selectedDocType = 'all';
   let selectedYear = 'all';
@@ -238,16 +241,6 @@
       null;
 
     return pickBestMetricRow(list, coverDateStr, pubYearStr);
-  }
-
-  function getCachedItemsFlat() {
-    const pages = Array.from(pageCache.keys()).sort((a, b) => a - b);
-    const merged = [];
-    pages.forEach((p) => {
-      const arr = pageCache.get(p) || [];
-      merged.push(...arr);
-    });
-    return merged;
   }
 
   function mapDocType(item) {
@@ -859,11 +852,7 @@
 
       const json = await res.json();
       const parsed = normalizeAbstractResponse(json);
-      if (parsed) {
-        abstractDetailCache.set(lookupKey, parsed);
-      } else {
-        abstractDetailCache.set(lookupKey, null);
-      }
+      abstractDetailCache.set(lookupKey, parsed || null);
       return parsed;
     } catch (_) {
       abstractDetailCache.set(lookupKey, null);
@@ -871,12 +860,12 @@
     }
   }
 
-  async function enrichPageWithAbstractDetails(pageNumber) {
-    if (enrichedPages.has(pageNumber)) return true;
-    const items = pageCache.get(pageNumber);
-    if (!Array.isArray(items) || items.length === 0) return false;
+  async function enrichItemsWithAbstractDetails(items, cacheKey) {
+    if (!Array.isArray(items) || items.length === 0 || isEnriching) return false;
+    if (cacheKey && enrichedPageKeys.has(cacheKey)) return false;
 
-    enrichedPages.add(pageNumber);
+    isEnriching = true;
+    if (cacheKey) enrichedPageKeys.add(cacheKey);
 
     const queue = items.slice();
     let anyUpdated = false;
@@ -906,7 +895,11 @@
       }
     );
 
-    await Promise.all(workers);
+    try {
+      await Promise.all(workers);
+    } finally {
+      isEnriching = false;
+    }
     return anyUpdated;
   }
 
@@ -1072,9 +1065,9 @@
     if (kpiTotalScopus) {
       kpiTotalScopus.textContent = Number(totalScopusResults || items.length).toLocaleString();
     }
-    if (kpiLoadedCount) kpiLoadedCount.textContent = String(items.length);
+    if (kpiLoadedCount) kpiLoadedCount.textContent = items.length.toLocaleString();
     if (kpiTotalCitations) kpiTotalCitations.textContent = citationsSum.toLocaleString();
-    if (kpiFiveYearTotal) kpiFiveYearTotal.textContent = String(fiveYearSum);
+    if (kpiFiveYearTotal) kpiFiveYearTotal.textContent = fiveYearSum.toLocaleString();
 
     kpiStrip.hidden = false;
   }
@@ -1128,9 +1121,9 @@
             type="button"
             class="pub-bar-col ${isSelected ? 'is-selected' : ''}"
             data-year="${yr}"
-            title="ปี ${yr} รวม ${total} รายการ"
+            title="ปี ${yr} รวม ${total.toLocaleString()} รายการ"
           >
-            <span class="pub-bar-count">${total}</span>
+            <span class="pub-bar-count">${total.toLocaleString()}</span>
             <span class="pub-bar-track">
               <span class="pub-stacked-column" style="height: ${stackHeightPct}%;">
                 ${segmentsHtml}
@@ -1186,7 +1179,7 @@
           >
             <div class="pub-ratio-head">
               <span class="pub-ratio-label" title="${escapeHtml(subj)}">${escapeHtml(subj)}</span>
-              <strong>${cnt}</strong>
+              <strong>${cnt.toLocaleString()}</strong>
             </div>
             <div class="pub-ratio-track">
               <span class="pub-ratio-fill pub-ratio-fill--navy" style="width: ${pct}%;"></span>
@@ -1254,10 +1247,10 @@
             class="pub-treemap-tile ${activeClass}"
             data-subject="${escapeHtml(subj)}"
             style="flex: ${growVal} 1 ${flexBasisPct}%; background-color: ${bgColor}; ${isLightBg ? 'color: #0F172A; border-color: rgba(34, 61, 126, 0.2);' : ''}"
-            title="${escapeHtml(subj)} (${cnt} รายการ)"
+            title="${escapeHtml(subj)} (${cnt.toLocaleString()} รายการ)"
           >
             <span class="pub-treemap-name">${escapeHtml(subj)}</span>
-            <span class="pub-treemap-count" ${isLightBg ? 'style="background: rgba(34, 61, 126, 0.12); color: #0F172A;"' : ''}>${cnt}</span>
+            <span class="pub-treemap-count" ${isLightBg ? 'style="background: rgba(34, 61, 126, 0.12); color: #0F172A;"' : ''}>${cnt.toLocaleString()}</span>
           </button>
         `;
       })
@@ -1286,7 +1279,7 @@
             data-value="${escapeHtml(value)}"
           >
             <span class="pub-facet-label" title="${escapeHtml(label)}">${escapeHtml(label)}</span>
-            <span class="pub-facet-count">(${count})</span>
+            <span class="pub-facet-count">(${count.toLocaleString()})</span>
           </button>
         `;
       })
@@ -1392,7 +1385,7 @@
     const copy = items.slice();
 
     if (mode === 'oldest') {
-      copy.sort((a, b) => String(a.year).localeCompare(String(b.year)));
+      copy.sort((a, b) => String(a.coverDate || a.year).localeCompare(String(b.coverDate || b.year)));
     } else if (mode === 'citations') {
       copy.sort((a, b) => (b.citations || 0) - (a.citations || 0));
     } else if (mode === 'quartile') {
@@ -1400,7 +1393,7 @@
         (a, b) => QUARTILE_ORDER.indexOf(a.quartile) - QUARTILE_ORDER.indexOf(b.quartile)
       );
     } else {
-      copy.sort((a, b) => String(b.year).localeCompare(String(a.year)));
+      copy.sort((a, b) => String(b.coverDate || b.year).localeCompare(String(a.coverDate || a.year)));
     }
     return copy;
   }
@@ -1409,17 +1402,6 @@
     const trimmed = String(str).trim();
     if (/^https?:\/\//i.test(trimmed)) return escapeHtml(trimmed);
     return '#';
-  }
-
-  function hasActiveFilter() {
-    return Boolean(
-      (searchInput?.value || '').trim() ||
-        selectedDocType !== 'all' ||
-        selectedYear !== 'all' ||
-        selectedQuartile !== 'all' ||
-        selectedSubject !== 'all' ||
-        selectedAffiliation !== 'all'
-    );
   }
 
   function buildPageSequence(curr, totalPages) {
@@ -1456,17 +1438,12 @@
   function renderPagination(totalMatchingItems, displayedInPageCount) {
     if (!paginationWrap || !paginationBar || !paginationSummary) return;
 
-    const filteredMode = hasActiveFilter();
-    const grandTotal = filteredMode
-      ? totalMatchingItems
-      : Math.max(totalScopusResults || 0, totalMatchingItems);
-
-    if (grandTotal <= 0) {
+    if (totalMatchingItems <= 0) {
       paginationWrap.hidden = true;
       return;
     }
 
-    const totalPages = Math.max(1, Math.ceil(grandTotal / PAGE_SIZE));
+    const totalPages = Math.max(1, Math.ceil(totalMatchingItems / PAGE_SIZE));
     const safePage = Math.min(Math.max(1, currentPage), totalPages);
     const seq = buildPageSequence(safePage, totalPages);
 
@@ -1502,15 +1479,11 @@
 
     const startItem = (safePage - 1) * PAGE_SIZE + 1;
     const endItem = Math.min(
-      grandTotal,
+      totalMatchingItems,
       (safePage - 1) * PAGE_SIZE + displayedInPageCount
     );
 
-    if (filteredMode) {
-      paginationSummary.innerHTML = `แสดงผลงานที่ <strong>${startItem.toLocaleString()}–${endItem.toLocaleString()}</strong> จากผลกรองทั้งหมด <strong>${grandTotal.toLocaleString()}</strong> ผลงาน (หน้า ${safePage}/${totalPages})`;
-    } else {
-      paginationSummary.innerHTML = `กำลังแสดงถึงผลงานที่ <strong>${endItem.toLocaleString()}</strong> จากทั้งหมด <strong>${grandTotal.toLocaleString()}</strong> ผลงาน (หน้า ${safePage}/${totalPages})`;
-    }
+    paginationSummary.innerHTML = `กำลังแสดงผลงานที่ <strong>${startItem.toLocaleString()}–${endItem.toLocaleString()}</strong> จากทั้งหมด <strong>${totalMatchingItems.toLocaleString()}</strong> ผลงาน (หน้า ${safePage}/${totalPages})`;
 
     paginationWrap.hidden = false;
 
@@ -1606,9 +1579,9 @@
     });
   }
 
-  function renderList(items) {
+  function renderList(items, totalMatchingCount) {
     if (!listEl) return;
-    if (totalCountEl) totalCountEl.textContent = String(items.length);
+    if (totalCountEl) totalCountEl.textContent = Number(totalMatchingCount || 0).toLocaleString();
 
     if (!items.length) {
       listEl.innerHTML = `
@@ -1619,7 +1592,7 @@
       return;
     }
 
-    const offset = hasActiveFilter() ? 0 : (currentPage - 1) * PAGE_SIZE;
+    const offset = (currentPage - 1) * PAGE_SIZE;
 
     listEl.innerHTML = items
       .map((pub, idx) => {
@@ -1652,7 +1625,7 @@
             <div class="pub-compact-top">
               <span class="pub-compact-index">ผลงานที่ ${itemNumber.toLocaleString()}</span>
               <div class="pub-compact-actions">
-                <span class="pub-compact-cit">Citations: <strong>${pub.citations}</strong></span>
+                <span class="pub-compact-cit">Citations: <strong>${pub.citations.toLocaleString()}</strong></span>
                 <a href="${detailHref}" target="_blank" rel="noopener noreferrer" class="pub-compact-link">Details</a>
               </div>
             </div>
@@ -1707,10 +1680,9 @@
   }
 
   function applyFilters() {
-    const allCached = getCachedItemsFlat();
     const q = (searchInput?.value || '').trim().toLowerCase();
 
-    const byKeyword = allCached.filter((item) => {
+    const byKeyword = allPublications.filter((item) => {
       if (!q) return true;
       const hay = `${item.title} ${item.authorsText} ${item.authorsWithAffilText} ${item.craAuthorsText} ${item.affiliationsText} ${item.journal} ${item.issnDisplay} ${item.artNo} ${item.pageStart} ${item.subjectsText} ${item.year} ${item.docType} ${item.quartile} ${item.doi}`.toLowerCase();
       return hay.includes(q);
@@ -1750,87 +1722,119 @@
     renderStackedFiveYearChart(chartBase);
 
     const sortedFiltered = sortItems(filtered);
-    const filteredMode = hasActiveFilter();
+    const totalPages = Math.max(1, Math.ceil(sortedFiltered.length / PAGE_SIZE));
+    currentPage = Math.min(Math.max(1, currentPage), totalPages);
 
-    if (filteredMode) {
-      const totalPages = Math.max(1, Math.ceil(sortedFiltered.length / PAGE_SIZE));
-      currentPage = Math.min(Math.max(1, currentPage), totalPages);
-      const startIdx = (currentPage - 1) * PAGE_SIZE;
-      const pageSlice = sortedFiltered.slice(startIdx, startIdx + PAGE_SIZE);
-      renderList(pageSlice);
-      renderPagination(sortedFiltered.length, pageSlice.length);
-    } else {
-      const currentPageItems = pageCache.get(currentPage) || [];
-      const sortedPage = sortItems(currentPageItems);
-      renderList(sortedPage);
-      renderPagination(sortedPage.length, sortedPage.length);
+    const startIdx = (currentPage - 1) * PAGE_SIZE;
+    const pageSlice = sortedFiltered.slice(startIdx, startIdx + PAGE_SIZE);
+
+    renderList(pageSlice, sortedFiltered.length);
+    renderPagination(sortedFiltered.length, pageSlice.length);
+
+    const pageCacheKey = `page-${currentPage}-${pageSlice.map((x) => x.id).join(',')}`;
+    if (pageSlice.length > 0 && !enrichedPageKeys.has(pageCacheKey)) {
+      enrichItemsWithAbstractDetails(pageSlice, pageCacheKey).then((updated) => {
+        if (updated) applyFilters();
+      });
     }
   }
 
-  async function fetchScopusPage(pageNumber, isInitial) {
-    if (isFetching) return;
-    isFetching = true;
-    currentPage = pageNumber;
+  async function fetchScopusBatch(startIndex, count) {
+    const endpoint = new URL('https://api.elsevier.com/content/search/scopus');
+    endpoint.searchParams.set('query', `AF-ID(${AFFILIATION_ID})`);
+    endpoint.searchParams.set('sort', '-coverDate');
+    endpoint.searchParams.set('count', String(count));
+    endpoint.searchParams.set('start', String(startIndex));
 
-    const startIndex = (pageNumber - 1) * PAGE_SIZE;
+    const res = await fetch(endpoint.toString(), {
+      method: 'GET',
+      headers: {
+        Accept: 'application/json',
+        'X-ELS-APIKey': SCOPUS_API_KEY
+      }
+    });
 
-    if (isInitial && statusBox) {
-      statusBox.hidden = false;
-      statusBox.textContent = 'กำลังโหลดข้อมูลผลงานวิจัยตีพิมพ์...';
-      if (layoutGrid) layoutGrid.hidden = true;
-    } else if (paginationBar) {
-      paginationBar.querySelectorAll('button').forEach((b) => {
-        b.disabled = true;
-      });
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
     }
 
+    return res.json();
+  }
+
+  async function fetchAllScopusPublications() {
+    if (isFetching) return;
+    isFetching = true;
+
+    if (statusBox) {
+      statusBox.hidden = false;
+      statusBox.textContent = 'กำลังโหลดข้อมูลผลงานวิจัยตีพิมพ์...';
+    }
+    if (layoutGrid) layoutGrid.hidden = true;
+
     try {
-      const endpoint = new URL('https://api.elsevier.com/content/search/scopus');
-      endpoint.searchParams.set('query', `AF-ID(${AFFILIATION_ID})`);
-      endpoint.searchParams.set('sort', '-coverDate');
-      endpoint.searchParams.set('count', String(PAGE_SIZE));
-      endpoint.searchParams.set('start', String(startIndex));
+      const firstData = await fetchScopusBatch(0, FETCH_BATCH_SIZE);
+      totalScopusResults = Number(firstData?.['search-results']?.['opensearch:totalResults'] ?? 0);
 
-      const res = await fetch(endpoint.toString(), {
-        method: 'GET',
-        headers: {
-          Accept: 'application/json',
-          'X-ELS-APIKey': SCOPUS_API_KEY
-        }
-      });
+      const merged = [];
+      const seenIds = new Set();
 
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`);
+      const appendNormalized = (rawData, startIdx) => {
+        const items = normalizeScopusEntries(rawData, startIdx);
+        items.forEach((item) => {
+          const key = item.id || `${item.title}-${item.year}`;
+          if (!seenIds.has(key)) {
+            seenIds.add(key);
+            merged.push(item);
+          }
+        });
+      };
+
+      appendNormalized(firstData, 0);
+
+      const remainingStarts = [];
+      for (let start = FETCH_BATCH_SIZE; start < totalScopusResults; start += FETCH_BATCH_SIZE) {
+        remainingStarts.push(start);
       }
 
-      const data = await res.json();
-      totalScopusResults = Number(data?.['search-results']?.['opensearch:totalResults'] ?? 0);
-      const pageItems = normalizeScopusEntries(data, startIndex);
+      if (statusBox && totalScopusResults > 0) {
+        statusBox.textContent = `กำลังโหลดข้อมูลผลงานวิจัยตีพิมพ์... (${merged.length.toLocaleString()} / ${totalScopusResults.toLocaleString()} รายการ)`;
+      }
 
-      pageCache.set(pageNumber, pageItems);
+      let cursor = 0;
+      const workers = Array.from(
+        { length: Math.min(FETCH_CONCURRENCY, remainingStarts.length) },
+        async () => {
+          while (cursor < remainingStarts.length) {
+            const start = remainingStarts[cursor];
+            cursor += 1;
+            const batchData = await fetchScopusBatch(start, FETCH_BATCH_SIZE);
+            appendNormalized(batchData, start);
+            if (statusBox) {
+              statusBox.textContent = `กำลังโหลดข้อมูลผลงานวิจัยตีพิมพ์... (${merged.length.toLocaleString()} / ${totalScopusResults.toLocaleString()} รายการ)`;
+            }
+          }
+        }
+      );
 
-      await enrichPageWithAbstractDetails(pageNumber);
+      await Promise.all(workers);
+
+      allPublications = merged;
+      if (!totalScopusResults) totalScopusResults = allPublications.length;
 
       if (statusBox) statusBox.hidden = true;
       if (layoutGrid) layoutGrid.hidden = false;
-
-      const flatCached = getCachedItemsFlat();
       if (sourceNoteEl) {
         sourceNoteEl.textContent = '';
         sourceNoteEl.hidden = true;
       }
 
-      updateSummaryKpis(flatCached);
+      updateSummaryKpis(allPublications);
     } catch (err) {
-      if (isInitial) {
-        if (statusBox) {
-          statusBox.hidden = false;
-          statusBox.textContent = `ไม่สามารถดึงข้อมูลจาก Elsevier Scopus API ได้ (${err.message}) กรุณาตรวจสอบ API Key หรือสิทธิ์การเรียกใช้งาน`;
-        }
-        if (layoutGrid) layoutGrid.hidden = true;
-      } else if (paginationSummary) {
-        paginationSummary.textContent = `ไม่สามารถโหลดหน้า ${pageNumber} ได้ (${err.message}) กรุณาลองใหม่อีกครั้ง`;
+      if (statusBox) {
+        statusBox.hidden = false;
+        statusBox.textContent = `ไม่สามารถดึงข้อมูลจาก Elsevier Scopus API ได้ (${err.message}) กรุณาตรวจสอบ API Key หรือสิทธิ์การเรียกใช้งาน`;
       }
+      if (layoutGrid) layoutGrid.hidden = true;
     } finally {
       isFetching = false;
       applyFilters();
@@ -1839,17 +1843,7 @@
 
   function goToPage(pageNumber) {
     currentPage = pageNumber;
-    if (pageCache.has(pageNumber) || hasActiveFilter()) {
-      applyFilters();
-      if (pageCache.has(pageNumber) && !enrichedPages.has(pageNumber)) {
-        enrichPageWithAbstractDetails(pageNumber).then((updated) => {
-          if (updated && currentPage === pageNumber) applyFilters();
-        });
-      }
-      document.querySelector('.pub-results-toolbar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
-    fetchScopusPage(pageNumber, false);
+    applyFilters();
     document.querySelector('.pub-results-toolbar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -1873,7 +1867,7 @@
     }
 
     await loadJournalMetricsFromSupabase();
-    await fetchScopusPage(1, true);
+    await fetchAllScopusPublications();
   }
 
   searchInput?.addEventListener('input', () => {

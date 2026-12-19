@@ -8,6 +8,7 @@
   --text-muted: #64748B;
   --border-color: #E2E8F0;
   --white: #FFFFFF;
+  --navbar-height: 116px;
 }
 
 *,
@@ -211,10 +212,15 @@ body {
 body.has-fixed-navbar .hero-slider,
 body.has-fixed-navbar .quick-services,
 body.has-fixed-navbar .news-detail-section,
-body.has-fixed-navbar .publications-section,
 body.has-fixed-navbar .about-page,
-body.has-fixed-navbar .academic-page {
-  margin-top: 106px;
+body.has-fixed-navbar .academic-page,
+body.has-fixed-navbar .contact-modern-page {
+  padding-top: var(--navbar-height);
+  margin-top: 0;
+}
+
+body.has-fixed-navbar .publications-section {
+  margin-top: 0;
 }
 
 .navbar .container {
@@ -1231,16 +1237,27 @@ body.has-fixed-navbar .academic-page {
   font-size: 0.88rem;
 }
 
+.footer .container {
+  max-width: 100%;
+  padding: 0 32px;
+}
+
+@media (max-width: 576px) {
+  .footer .container {
+    padding: 0 16px;
+  }
+}
+
 .footer-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr) 1.3fr;
+  grid-template-columns: repeat(4, 1fr);
   gap: 32px;
   padding-bottom: 36px;
 }
 
 .footer-grid--modern {
-  grid-template-columns: 1.15fr 1.35fr 1.1fr;
-  gap: 36px;
+  grid-template-columns: 1.4fr 1fr 1fr 1.15fr;
+  gap: 32px;
 }
 
 .footer-col h4 {
@@ -1499,6 +1516,55 @@ body.has-fixed-navbar .academic-page {
   display: block;
 }
 
+.news-gallery-section {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-color);
+}
+
+.news-gallery-title {
+  color: var(--primary-navy);
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.news-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.news-gallery-item {
+  margin: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-light);
+}
+
+.news-gallery-item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.news-gallery-caption {
+  padding: 8px 10px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  background-color: var(--white);
+  border-top: 1px solid var(--border-color);
+}
+
+@media (max-width: 768px) {
+  .news-gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 600px) {
   .news-detail-section {
     padding: 32px 0 52px;
@@ -1511,6 +1577,12 @@ body.has-fixed-navbar .academic-page {
   }
 }
 
+@media (max-width: 480px) {
+  .news-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ==========================================
    หน้าติดต่อเรา (contact.html) - Minimalist Layout
    ========================================== */
@@ -1519,33 +1591,56 @@ body.has-fixed-navbar .academic-page {
   padding-bottom: 72px;
 }
 
+.contact-modern-page .container {
+  max-width: 100%;
+  padding: 0 32px;
+}
+
+@media (max-width: 576px) {
+  .contact-modern-page .container {
+    padding: 0 16px;
+  }
+}
+
 .contact-hero {
-  background-color: var(--white);
+  background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
   border-bottom: 1px solid var(--border-color);
-  padding: 44px 0 36px;
-  margin-bottom: 36px;
+  padding: 26px 0 28px;
+  margin-bottom: 28px;
 }
 
 .contact-kicker {
   display: inline-block;
-  font-size: 0.76rem;
+  font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--accent-orange);
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
 .contact-hero h1 {
-  font-size: 2rem;
+  font-size: 1.7rem;
   font-weight: 700;
   color: var(--primary-navy);
   line-height: 1.25;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
 }
 
 .contact-hero p {
-  font-size: 0.96rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .contact-hero {
+    padding: 22px 0 24px;
+    margin-bottom: 20px;
+  }
+
+  .contact-hero h1 {
+    font-size: 1.42rem;
+  }
 }
 
 .contact-quick-grid {
@@ -1697,11 +1792,22 @@ a.contact-quick-card:hover .contact-icon-wrap {
   padding-bottom: 80px;
 }
 
+.about-page .container {
+  max-width: 100%;
+  padding: 0 32px;
+}
+
+@media (max-width: 576px) {
+  .about-page .container {
+    padding: 0 16px;
+  }
+}
+
 .page-banner-header {
   background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
   border-bottom: 1px solid var(--border-color);
-  padding: 36px 0 38px;
-  margin-bottom: 36px;
+  padding: 26px 0 28px;
+  margin-bottom: 24px;
 }
 
 .page-breadcrumb {
@@ -1709,9 +1815,9 @@ a.contact-quick-card:hover .contact-icon-wrap {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .page-breadcrumb a {
@@ -1730,46 +1836,46 @@ a.contact-quick-card:hover .contact-icon-wrap {
 }
 
 .page-banner-title-group {
-  padding-left: 18px;
+  padding-left: 16px;
   border-left: 4px solid var(--accent-orange);
 }
 
 .about-kicker {
   display: inline-block;
-  font-size: 0.74rem;
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--accent-orange);
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .page-banner-title-group h1 {
-  font-size: 2rem;
+  font-size: 1.7rem;
   font-weight: 700;
   color: var(--primary-navy);
   line-height: 1.25;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .page-banner-title-group p {
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   color: var(--text-muted);
   margin: 0;
 }
 
 @media (max-width: 768px) {
   .page-banner-header {
-    padding: 28px 0 30px;
-    margin-bottom: 24px;
+    padding: 22px 0 24px;
+    margin-bottom: 20px;
   }
 
   .page-banner-title-group h1 {
-    font-size: 1.65rem;
+    font-size: 1.42rem;
   }
 }
 
 /* หน้าพระปณิธาน (pledge.html) */
 .about-pledge-section {
-  scroll-margin-top: 96px;
+  scroll-margin-top: calc(var(--navbar-height) + 16px);
 }
 
 .pledge-editorial {
@@ -1908,7 +2014,7 @@ a.contact-quick-card:hover .contact-icon-wrap {
 /* หน้าสารผู้บริหาร (message.html) */
 .about-message-section--standalone {
   padding-top: 0;
-  scroll-margin-top: 96px;
+  scroll-margin-top: calc(var(--navbar-height) + 16px);
 }
 
 .message-editorial {
@@ -2035,7 +2141,7 @@ a.contact-quick-card:hover .contact-icon-wrap {
 /* หน้าโครงสร้างงาน (structure.html) */
 .about-structure-section--standalone {
   padding-top: 0;
-  scroll-margin-top: 96px;
+  scroll-margin-top: calc(var(--navbar-height) + 16px);
 }
 
 .structure-panel {
@@ -2294,7 +2400,7 @@ a.contact-quick-card:hover .contact-icon-wrap {
 
 /* หน้าภารกิจ บทบาทและหน้าที่ (mission.html) */
 .about-mission-section {
-  scroll-margin-top: 96px;
+  scroll-margin-top: calc(var(--navbar-height) + 16px);
 }
 
 .mission-panel {
@@ -2503,7 +2609,7 @@ a.contact-quick-card:hover .contact-icon-wrap {
 }
 
 .regulations-section {
-  scroll-margin-top: 96px;
+  scroll-margin-top: calc(var(--navbar-height) + 16px);
 }
 
 .regulations-panel {
@@ -2799,7 +2905,7 @@ a.contact-quick-card:hover .contact-icon-wrap {
 }
 
 .publications-section {
-  scroll-margin-top: 96px;
+  scroll-margin-top: calc(var(--navbar-height) + 16px);
 }
 
 .publications-panel {
@@ -3128,6 +3234,7 @@ a.contact-quick-card:hover .contact-icon-wrap {
   line-height: 1.28;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   word-break: break-word;
@@ -3232,7 +3339,7 @@ a.contact-quick-card:hover .contact-icon-wrap {
 
 /* Search & Status */
 .pub-search-hero {
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 .pub-status-box {
@@ -3240,6 +3347,7 @@ a.contact-quick-card:hover .contact-icon-wrap {
   border: 1px dashed #CBD5E1;
   border-radius: 12px;
   padding: 36px 20px;
+  margin-bottom: 24px;
   text-align: center;
   font-size: 0.94rem;
   color: var(--text-muted);

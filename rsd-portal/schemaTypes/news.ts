@@ -54,7 +54,28 @@ export const newsType = defineType({
       name: 'body',
       title: 'เนื้อหาข่าวฉบับเต็ม',
       type: 'array',
-      of: [{type: 'block'}, {type: 'image'}],
+      of: [
+        {type: 'block'},
+        {type: 'image', options: {hotspot: true}},
+      ],
+    }),
+    defineField({
+      name: 'gallery',
+      title: 'ภาพบรรยากาศเพิ่มเติม (แสดงท้ายข่าว)',
+      type: 'array',
+      of: [
+        {
+          type: 'image',
+          options: {hotspot: true},
+          fields: [
+            defineField({
+              name: 'caption',
+              title: 'คำบรรยายภาพ (ถ้ามี)',
+              type: 'string',
+            }),
+          ],
+        },
+      ],
     }),
     defineField({
       name: 'isPublished',

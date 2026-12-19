@@ -1,3 +1,4 @@
-import {newsType} from './news'
+import { newsType } from './news'
+import { regulationType } from './regulation'
 
-export const schemaTypes = [newsType]
+export const schemaTypes = [newsType, regulationType]
